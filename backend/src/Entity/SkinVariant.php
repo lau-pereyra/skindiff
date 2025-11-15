@@ -3,6 +3,8 @@
 namespace App\Entity;
 
 use App\Repository\SkinVariantRepository;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 
@@ -38,6 +40,24 @@ class SkinVariant
 
     #[ORM\Column]
     private ?bool $isOwned = null;
+
+    /**
+     * @var Collection<int, Transaction>
+     */
+    #[ORM\OneToMany(targetEntity: Transaction::class, mappedBy: 'skinVariant')]
+    private Collection $transactions;
+
+    /**
+     * @var Collection<int, UserHistory>
+     */
+    #[ORM\OneToMany(targetEntity: UserHistory::class, mappedBy: 'skinVariant')]
+    private Collection $userHistories;
+
+    public function __construct()
+    {
+        $this->transactions = new ArrayCollection();
+        $this->userHistories = new ArrayCollection();
+    }
 
     public function getId(): ?int
     {
@@ -136,6 +156,66 @@ class SkinVariant
     public function setIsOwned(bool $isOwned): static
     {
         $this->isOwned = $isOwned;
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, Transaction>
+     */
+    public function getTransactions(): Collection
+    {
+        return $this->transactions;
+    }
+
+    public function addTransaction(Transaction $transaction): static
+    {
+        if (!$this->transactions->contains($transaction)) {
+            $this->transactions->add($transaction);
+            $transaction->setSkinVariant($this);
+        }
+
+        return $this;
+    }
+
+    public function removeTransaction(Transaction $transaction): static
+    {
+        if ($this->transactions->removeElement($transaction)) {
+            // set the owning side to null (unless already changed)
+            if ($transaction->getSkinVariant() === $this) {
+                $transaction->setSkinVariant(null);
+            }
+        }
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, UserHistory>
+     */
+    public function getUserHistories(): Collection
+    {
+        return $this->userHistories;
+    }
+
+    public function addUserHistory(UserHistory $userHistory): static
+    {
+        if (!$this->userHistories->contains($userHistory)) {
+            $this->userHistories->add($userHistory);
+            $userHistory->setSkinVariant($this);
+        }
+
+        return $this;
+    }
+
+    public function removeUserHistory(UserHistory $userHistory): static
+    {
+        if ($this->userHistories->removeElement($userHistory)) {
+            // set the owning side to null (unless already changed)
+            if ($userHistory->getSkinVariant() === $this) {
+                $userHistory->setSkinVariant(null);
+            }
+        }
 
         return $this;
     }
