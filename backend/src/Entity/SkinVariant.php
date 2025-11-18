@@ -21,9 +21,6 @@ class SkinVariant
     private ?Skin $skin = null;
 
     #[ORM\Column(length: 255)]
-    private ?string $rarity = null;
-
-    #[ORM\Column(length: 255)]
     private ?string $quality = null;
 
     #[ORM\Column(type: Types::DECIMAL, precision: 5, scale: 2)]
@@ -72,18 +69,6 @@ class SkinVariant
     public function setSkin(?Skin $skin): static
     {
         $this->skin = $skin;
-
-        return $this;
-    }
-
-    public function getRarity(): ?string
-    {
-        return $this->rarity;
-    }
-
-    public function setRarity(string $rarity): static
-    {
-        $this->rarity = $rarity;
 
         return $this;
     }

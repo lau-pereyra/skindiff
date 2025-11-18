@@ -30,6 +30,9 @@ class Skin
     #[ORM\OneToMany(targetEntity: SkinVariant::class, mappedBy: 'skin')]
     private Collection $skinVariants;
 
+    #[ORM\Column(length: 50)]
+    private ?string $rarity = null;
+
     public function __construct()
     {
         $this->skinVariants = new ArrayCollection();
@@ -102,6 +105,18 @@ class Skin
                 $skinVariant->setSkin(null);
             }
         }
+
+        return $this;
+    }
+
+    public function getRarity(): ?string
+    {
+        return $this->rarity;
+    }
+
+    public function setRarity(string $rarity): static
+    {
+        $this->rarity = $rarity;
 
         return $this;
     }
