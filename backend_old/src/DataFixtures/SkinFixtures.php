@@ -11,7 +11,7 @@ class SkinFixtures extends Fixture
     public function load(ObjectManager $manager): void
     {
 
-        ## GLOVESS
+        ## GLOVES
         $skin1 = new Skin();
         $skin1->setName("Broken Fang | Unhinged");
         $skin1->setWeapon("Gloves");
