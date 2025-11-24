@@ -3,6 +3,7 @@
 
 :root {
   --black: #060607;
+  --darker-grey: #1a1b1d;
   --grey: #202126;
   --yellow: #ffda08;
   --white: #f9f9f9;
@@ -15,6 +16,14 @@
 
 .colour-black{
     color: var(--black);
+}
+
+.bg-darker-grey {
+  background-color: var(--darker-grey);
+}
+
+.colour-darker-grey{
+    color: var(--darker-grey);
 }
 
 .bg-grey {

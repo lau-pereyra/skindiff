@@ -11,14 +11,13 @@ import Image from "next/image";
 import { Wallet, Settings, User } from "lucide-react";
 import { Package, Repeat, PlusCircle, Gift } from "lucide-react";
 import { usePathname } from "next/navigation";
-import BottomNavbar from "./BottomNavbar";
 
 export default function Navbar() {
     const pathname = usePathname();
   
     const isActive = (href: string) => pathname === href;
   return (
-    <header className="w-full bg-grey">
+    <header className="w-full bg-darker-grey">
       <div className="container mx-auto flex h-20 items-center justify-between px-4">
         
         <Link href="/" className="flex items-center gap-2">
@@ -59,7 +58,7 @@ export default function Navbar() {
             <NavigationMenuItem>
               <NavigationMenuLink asChild>
                 <Link href="/wallet">
-              <Wallet className={`size-6 ${isActive("/wallet") ? "colour-yellow" : "colour-white"}`} />
+              <Wallet className={`size-6 ${isActive("/wallet") ? "colour-yellow" : "colour-white"} lg:size-7`} />
                 </Link>
               </NavigationMenuLink>
             </NavigationMenuItem>
@@ -67,7 +66,7 @@ export default function Navbar() {
             <NavigationMenuItem>
               <NavigationMenuLink asChild>
                 <Link href="/settings">
-              <Settings className={`size-6 ${isActive("/settings") ? "colour-yellow" : "colour-white"}`} />
+              <Settings className={`size-6 ${isActive("/settings") ? "colour-yellow" : "colour-white"} lg:size-7`} />
                 </Link>
               </NavigationMenuLink>
             </NavigationMenuItem>
@@ -75,7 +74,7 @@ export default function Navbar() {
             <NavigationMenuItem>
               <NavigationMenuLink asChild>
                 <Link href="/user">
-              <User className={`size-6 ${isActive("/user") ? "colour-yellow" : "colour-white"}`} />
+              <User className={`size-6 ${isActive("/user") ? "colour-yellow" : "colour-white"} lg:size-7`} />
                 </Link>
               </NavigationMenuLink>
             </NavigationMenuItem>
@@ -86,62 +85,3 @@ export default function Navbar() {
     </header>
   );
 }
-
-// "use client";
-// import {
-//   NavigationMenu,
-//   NavigationMenuList,
-//   NavigationMenuItem,
-//   NavigationMenuLink,
-// } from "@/components/ui/navigation-menu";
-// import Link from "next/link";
-// import Image from "next/image";
-// import { Wallet, Settings, User } from "lucide-react";
-
-// export default function Navbar() {
-//   return (
-//     <header className="w-full bg-grey">
-//       <div className="container mx-auto flex h-20 items-center justify-between px-4">
-        
-//         <Link href="/" className="flex items-center gap-2">
-//           <Image
-//             src="/images/white-logo.png"
-//             alt="Logo"
-//             width={90}
-//             height={90}
-//             priority
-//           />
-//         </Link>
-//         <NavigationMenu>
-//           <NavigationMenuList className="flex gap-4">
-
-//             <NavigationMenuItem>
-//               <NavigationMenuLink asChild>
-//                 <Link href="/">
-//               <Wallet className="colour-white size-6" />
-//                 </Link>
-//               </NavigationMenuLink>
-//             </NavigationMenuItem>
-
-//             <NavigationMenuItem>
-//               <NavigationMenuLink asChild>
-//                 <Link href="/">
-//               <Settings className="colour-white size-6" />
-//                 </Link>
-//               </NavigationMenuLink>
-//             </NavigationMenuItem>
-
-//             <NavigationMenuItem>
-//               <NavigationMenuLink asChild>
-//                 <Link href="/">
-//               <User className="colour-white size-6" />
-//                 </Link>
-//               </NavigationMenuLink>
-//             </NavigationMenuItem>
-
-//           </NavigationMenuList>
-//         </NavigationMenu>
-//       </div>
-//     </header>
-//   );
-// }
