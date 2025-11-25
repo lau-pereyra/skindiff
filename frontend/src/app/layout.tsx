@@ -1,5 +1,6 @@
 import Navbar from "@/components/Navbar";
 import BottomNavbar from "@/components/BottomNavbar"
+import Footer from "@/components/Footer"
 import "@/app/globals.css"
 
 export default function RootLayout({children,}: Readonly<{children: React.ReactNode;}>) {
@@ -9,8 +10,8 @@ export default function RootLayout({children,}: Readonly<{children: React.ReactN
         <Navbar/>
         {children}
         <BottomNavbar/>
+      <Footer/>
       </body>
-
     </html>
   );
 }

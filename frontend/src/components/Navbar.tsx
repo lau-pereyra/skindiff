@@ -9,7 +9,7 @@ import {
 import Link from "next/link";
 import Image from "next/image";
 import { Wallet, Settings, User } from "lucide-react";
-import { Package, Repeat, PlusCircle, Gift } from "lucide-react";
+import { Package, Repeat, PackagePlus, Gift } from "lucide-react";
 import { usePathname } from "next/navigation";
 
 export default function Navbar() {
@@ -22,7 +22,7 @@ export default function Navbar() {
         
         <Link href="/" className="flex items-center gap-2">
           <Image
-            src="/images/white-logo.png"
+            src="/images/logos/white-logo.png"
             alt="Logo"
             width={90}
             height={90}
@@ -36,10 +36,10 @@ export default function Navbar() {
           <span className={`${isActive("/free") ? "colour-yellow" : "colour-white"}`}>Gratis</span>
         </Link>
         
-        <Link href="/cases" className="flex flex-col items-center">
+        {/* <Link href="/cases" className="flex flex-col items-center">
           <Package className={`size-6 ${isActive("/cases") ? "colour-yellow" : "colour-white"}`} />
           <span className={`${isActive("/cases") ? "colour-yellow" : "colour-white"}`}>Cajas</span>
-        </Link>
+        </Link> */}
 
         <Link href="/trade" className="flex flex-col items-center">
           <Repeat className={`size-6 ${isActive("/trade") ? "colour-yellow" : "colour-white"}`} />
@@ -47,7 +47,7 @@ export default function Navbar() {
         </Link>
 
         <Link href="/makeCase" className="flex flex-col items-center">
-          <PlusCircle className={`size-6 ${isActive("/makeCase") ? "colour-yellow" : "colour-white"}`} />
+          <PackagePlus className={`size-6 ${isActive("/makeCase") ? "colour-yellow" : "colour-white"}`} />
           <span className={`${isActive("/makeCase") ? "colour-yellow" : "colour-white"}`}>Crear Cajas</span>
         </Link>
         
