@@ -9,13 +9,9 @@ interface Skin {
 }
 export default function MakeCasePage() {
   const allSkins: Skin[] = [
-    { src: "/images/logos/white-logo.png", name: "Lautaro", category: "blue" },
-    {
-      src: "/images/logos/white-logo.png",
-      name: "Laureano",
-      category: "purple",
-    },
-    { src: "/images/logos/white-logo.png", name: "Lauti", category: "pink" },
+    { src: "/images/logos/white-logo.png", name: "Skin 1", category: "blue" },
+    { src: "/images/logos/white-logo.png", name: "Skin 2", category: "purple",},
+    { src: "/images/logos/white-logo.png", name: "Skin 3", category: "pink" },
     { src: "/images/logos/white-logo.png", name: "Skin 4", category: "red" },
     { src: "/images/logos/white-logo.png", name: "Skin 5", category: "blue" },
     { src: "/images/logos/white-logo.png", name: "Skin 6", category: "purple" },
@@ -23,7 +19,13 @@ export default function MakeCasePage() {
     { src: "/images/logos/white-logo.png", name: "Skin 8", category: "red" },
     { src: "/images/logos/white-logo.png", name: "Skin 9", category: "red" },
     { src: "/images/logos/white-logo.png", name: "Skin 10", category: "red" },
-  ];
+  { src: "/images/logos/white-logo.png", name: "Skin 4", category: "red" },
+    { src: "/images/logos/white-logo.png", name: "Skin 5", category: "blue" },
+    { src: "/images/logos/white-logo.png", name: "Skin 6", category: "purple" },
+    { src: "/images/logos/white-logo.png", name: "Skin 7", category: "pink" },
+    { src: "/images/logos/white-logo.png", name: "Skin 8", category: "red" },
+    { src: "/images/logos/white-logo.png", name: "Skin 9", category: "red" },
+    { src: "/images/logos/white-logo.png", name: "Skin 10", category: "red" },];
   const [selectedSkins, setSelectedSkins] = useState<Skin[]>([]);
   const [filteredSkins, setFilteredSkins] = useState<Skin[]>(allSkins);
   const [caseName, setCaseName] = useState("");
@@ -38,7 +40,7 @@ export default function MakeCasePage() {
     setSelectedBox(index);
   };
   return (
-    <div className="flex flex-col items-center xl:items-center xl:gap-6 xl:p-4 xl:justify-center xl:h-screen xl:mt-10">
+    <div className="flex flex-col items-center xl:items-center xl:gap-6 xl:p-4 xl:justify-center xl:h-auto xl:mt-10">
       
       <div className="flex flex-col xl:gap-6 xl:w-7xl xl:flex-row">
         
@@ -141,7 +143,7 @@ export default function MakeCasePage() {
         }}
       />
 
-      <div className="flex flex-wrap justify-center gap-3 w-100 h-fit md:w-140 xl:w-170">        
+      <div className="flex flex-wrap justify-center gap-3 w-100 h-fit md:w-[80%] lg:w-[70%] xl:w-[80%]">        
         {filteredSkins.map((skin, index) => (
           <div
             key={index}

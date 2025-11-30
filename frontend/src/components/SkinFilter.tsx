@@ -23,40 +23,42 @@ export default function SkinFilter({ onFilter }: SkinFilterProps) {
     onFilter(search, value);
   };
   return (
-    <div className="flex flex-col sm:flex-row gap-2 w-4xl">
-      {" "}
-      <input
+    <div className="flex flex-col sm:flex-row gap-2">
+      
+      <div className="flex gap-2 my-5">
+        <input
         type="text"
         placeholder="Buscar skin..."
         value={search}
         onChange={handleSearchChange}
-        className="flex-1 px-3 py-2 rounded-md border border-neutral-700 bg-neutral-800 text-white"
-      />{" "}
+        className="px-3 py-2 rounded-md border border-neutral-700 bg-neutral-800 text-white xl:w-150"
+      />
       <Select value={category} onValueChange={handleCategoryChange}>
-        {" "}
+        
         <SelectTrigger className="w-40 px- py-5 rounded-md border border-neutral-700 bg-neutral-800 text-neutral-400">
-          {" "}
-          <SelectValue placeholder="Categoría" />{" "}
-        </SelectTrigger>{" "}
+          
+          <SelectValue placeholder="Categoría" />
+        </SelectTrigger>
         <SelectContent className="bg-neutral-800 border-neutral-700 text-white">
-          {" "}
+          
           <SelectItem className="cursor-pointer" value="all">
             Todos
-          </SelectItem>{" "}
+          </SelectItem>
           <SelectItem className="cursor-pointer" value="blue">
             Blue
-          </SelectItem>{" "}
+          </SelectItem>
           <SelectItem className="cursor-pointer" value="purple">
             Purple
-          </SelectItem>{" "}
+          </SelectItem>
           <SelectItem className="cursor-pointer" value="pink">
             Pink
-          </SelectItem>{" "}
+          </SelectItem>
           <SelectItem className="cursor-pointer" value="red">
             Red
-          </SelectItem>{" "}
-        </SelectContent>{" "}
-      </Select>{" "}
+          </SelectItem>
+        </SelectContent>
+      </Select>
+      </div>
     </div>
   );
 }
