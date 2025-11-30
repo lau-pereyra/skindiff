@@ -35,6 +35,5 @@ class UserFixtures extends Fixture
         $hashedPassword2 = $this->passwordHasher->hashPassword($user2, "password");
         $user2->setPassword($hashedPassword2);
         $manager->persist($user2);
-        $manager->flush();
     }
 }
