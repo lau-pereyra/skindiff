@@ -10,7 +10,7 @@ use Doctrine\Migrations\AbstractMigration;
 /**
  * Auto-generated Migration: Please modify to your needs!
  */
-final class Version20251118193721 extends AbstractMigration
+final class Version20251202220211 extends AbstractMigration
 {
     public function getDescription(): string
     {
@@ -20,13 +20,13 @@ final class Version20251118193721 extends AbstractMigration
     public function up(Schema $schema): void
     {
         // this up() migration is auto-generated, please modify it to your needs
-        $this->addSql('CREATE TABLE loot_box (id SERIAL NOT NULL, creator_id INT NOT NULL, name VARCHAR(255) NOT NULL, price NUMERIC(5, 2) NOT NULL, PRIMARY KEY(id))');
+        $this->addSql('CREATE TABLE loot_box (id SERIAL NOT NULL, creator_id INT NOT NULL, name VARCHAR(255) NOT NULL, price DOUBLE PRECISION NOT NULL, image VARCHAR(512) NOT NULL, PRIMARY KEY(id))');
         $this->addSql('CREATE INDEX IDX_EEE23CD61220EA6 ON loot_box (creator_id)');
         $this->addSql('CREATE TABLE loot_box_skin_variant (loot_box_id INT NOT NULL, skin_variant_id INT NOT NULL, PRIMARY KEY(loot_box_id, skin_variant_id))');
         $this->addSql('CREATE INDEX IDX_63B775362D7833 ON loot_box_skin_variant (loot_box_id)');
         $this->addSql('CREATE INDEX IDX_63B775378B7806D ON loot_box_skin_variant (skin_variant_id)');
-        $this->addSql('CREATE TABLE skin (id SERIAL NOT NULL, name VARCHAR(255) NOT NULL, weapon VARCHAR(255) NOT NULL, image VARCHAR(255) NOT NULL, rarity VARCHAR(50) NOT NULL, PRIMARY KEY(id))');
-        $this->addSql('CREATE TABLE skin_variant (id SERIAL NOT NULL, skin_id INT NOT NULL, owner_id INT DEFAULT NULL, quality VARCHAR(255) NOT NULL, price NUMERIC(5, 2) NOT NULL, stock INT NOT NULL, drop_rate NUMERIC(5, 4) NOT NULL, is_owned BOOLEAN NOT NULL, PRIMARY KEY(id))');
+        $this->addSql('CREATE TABLE skin (id SERIAL NOT NULL, name VARCHAR(255) NOT NULL, weapon VARCHAR(255) NOT NULL, image VARCHAR(512) NOT NULL, rarity VARCHAR(50) NOT NULL, PRIMARY KEY(id))');
+        $this->addSql('CREATE TABLE skin_variant (id SERIAL NOT NULL, skin_id INT NOT NULL, owner_id INT DEFAULT NULL, quality VARCHAR(255) NOT NULL, price NUMERIC(5, 2) NOT NULL, stock INT NOT NULL, drop_rate DOUBLE PRECISION NOT NULL, is_owned BOOLEAN NOT NULL, PRIMARY KEY(id))');
         $this->addSql('CREATE INDEX IDX_28E7022F404637F ON skin_variant (skin_id)');
         $this->addSql('CREATE INDEX IDX_28E70227E3C61F9 ON skin_variant (owner_id)');
         $this->addSql('CREATE TABLE transaction (id SERIAL NOT NULL, owner_id INT NOT NULL, loot_box_id INT DEFAULT NULL, skin_variant_id INT DEFAULT NULL, amount NUMERIC(5, 2) NOT NULL, type VARCHAR(50) NOT NULL, created_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, PRIMARY KEY(id))');
@@ -34,7 +34,7 @@ final class Version20251118193721 extends AbstractMigration
         $this->addSql('CREATE INDEX IDX_723705D162D7833 ON transaction (loot_box_id)');
         $this->addSql('CREATE INDEX IDX_723705D178B7806D ON transaction (skin_variant_id)');
         $this->addSql('COMMENT ON COLUMN transaction.created_at IS \'(DC2Type:datetime_immutable)\'');
-        $this->addSql('CREATE TABLE "user" (id SERIAL NOT NULL, email VARCHAR(180) NOT NULL, roles JSON NOT NULL, password VARCHAR(255) NOT NULL, username VARCHAR(50) NOT NULL, balance NUMERIC(10, 2) NOT NULL, PRIMARY KEY(id))');
+        $this->addSql('CREATE TABLE "user" (id SERIAL NOT NULL, email VARCHAR(180) NOT NULL, roles JSON NOT NULL, password VARCHAR(255) NOT NULL, username VARCHAR(50) NOT NULL, balance DOUBLE PRECISION NOT NULL, PRIMARY KEY(id))');
         $this->addSql('CREATE UNIQUE INDEX UNIQ_IDENTIFIER_EMAIL ON "user" (email)');
         $this->addSql('CREATE TABLE user_history (id SERIAL NOT NULL, owner_id INT NOT NULL, skin_variant_id INT NOT NULL, loot_box_id INT DEFAULT NULL, created_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, PRIMARY KEY(id))');
         $this->addSql('CREATE INDEX IDX_7FB76E417E3C61F9 ON user_history (owner_id)');

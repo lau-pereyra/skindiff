@@ -21,7 +21,7 @@ class Skin
     #[ORM\Column(length: 255)]
     private ?string $weapon = null;
 
-    #[ORM\Column(length: 255)]
+    #[ORM\Column(length: 512)]
     private ?string $image = null;
 
     /**

@@ -29,8 +29,8 @@ class SkinVariant
     #[ORM\Column]
     private ?int $stock = null;
 
-    #[ORM\Column(type: Types::DECIMAL, precision: 5, scale: 4)]
-    private ?string $dropRate = null;
+    #[ORM\Column(type: Types::FLOAT)]
+    private ?float $dropRate = null;
 
     #[ORM\ManyToOne(inversedBy: 'skinVariants')]
     private ?User $owner = null;

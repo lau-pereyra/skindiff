@@ -19,8 +19,8 @@ class LootBox
     #[ORM\Column(length: 255)]
     private ?string $name = null;
 
-    #[ORM\Column(type: Types::DECIMAL, precision: 5, scale: 2)]
-    private ?string $price = null;
+    #[ORM\Column(type: Types::FLOAT)]
+    private ?float $price = null;
 
     #[ORM\ManyToOne(inversedBy: 'lootBoxes')]
     #[ORM\JoinColumn(nullable: false)]
@@ -43,6 +43,9 @@ class LootBox
      */
     #[ORM\OneToMany(targetEntity: UserHistory::class, mappedBy: 'lootBox')]
     private Collection $userHistories;
+
+    #[ORM\Column(length: 512)]
+    private ?string $image = null;
 
     public function __construct()
     {
@@ -68,15 +71,14 @@ class LootBox
         return $this;
     }
 
-    public function getPrice(): ?string
+    public function getPrice(): ?float
     {
         return $this->price;
     }
 
-    public function setPrice(string $price): static
+    public function setPrice(float $price): static
     {
         $this->price = $price;
-
         return $this;
     }
 
@@ -172,6 +174,18 @@ class LootBox
                 $userHistory->setLootBox(null);
             }
         }
+
+        return $this;
+    }
+
+    public function getImage(): ?string
+    {
+        return $this->image;
+    }
+
+    public function setImage(string $image): static
+    {
+        $this->image = $image;
 
         return $this;
     }

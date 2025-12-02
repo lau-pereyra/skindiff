@@ -5,6 +5,7 @@ namespace App\Entity;
 use App\Repository\UserRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
+use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
 use Symfony\Component\Security\Core\User\UserInterface;
@@ -37,8 +38,8 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\Column(length: 50)]
     private ?string $username = null;
 
-    #[ORM\Column(type: "decimal", precision: 10, scale: 2)]
-    private ?string $balance = null;
+    #[ORM\Column(type: Types::FLOAT)]
+    private ?float $balance = null;
 
     /**
      * @var Collection<int, SkinVariant>
@@ -141,12 +142,12 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         return $this;
     }
 
-    public function getBalance(): ?string
+    public function getBalance(): ?float
     {
         return $this->balance;
     }
 
-    public function setBalance(string $balance): static
+    public function setBalance(float $balance): static
     {
         $this->balance = $balance;
         return $this;

@@ -22,7 +22,7 @@ class UserFixtures extends Fixture
         $user->setEmail("user@user.com");
         $user->setUsername("user");
         $user->setRoles(["ROLE_USER"]);
-        $user->setBalance("100.00");
+        $user->setBalance(100.00);
         $hashedPassword = $this->passwordHasher->hashPassword($user, "password");
         $user->setPassword($hashedPassword);
         $manager->persist($user);
@@ -31,7 +31,7 @@ class UserFixtures extends Fixture
         $user2->setEmail("admin@admin.com");
         $user2->setUsername("admin");
         $user2->setRoles(["ROLE_ADMIN"]);
-        $user2->setBalance("500.00");
+        $user2->setBalance(100.00);
         $hashedPassword2 = $this->passwordHasher->hashPassword($user2, "password");
         $user2->setPassword($hashedPassword2);
         $manager->persist($user2);

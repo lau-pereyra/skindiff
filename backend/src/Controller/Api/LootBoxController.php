@@ -10,6 +10,27 @@ use Symfony\Component\Routing\Annotation\Route;
 #[Route('/api/lootbox')]
 class LootBoxController extends AbstractController
 {
+    /**
+     * Devuelve todas las cajas (LootBoxes) sin sus skins
+     */
+    #[Route('/', name: 'api_lootbox_index', methods: ['GET'])]
+    public function index(LootBoxRepository $lootBoxRepository): JsonResponse
+    {
+        $lootBoxes = $lootBoxRepository->findAll();
+
+        $data = [];
+        foreach ($lootBoxes as $lootBox) {
+            $data[] = [
+                'id' => $lootBox->getId(),
+                'name' => $lootBox->getName(),
+                'price' => $lootBox->getPrice(),
+                'image' => $lootBox->getImage(),
+            ];
+        }
+
+        return $this->json($data);
+    }
+
     #[Route('/{id}', name: 'api_lootbox_show', methods: ['GET'])]
     public function show(int $id, LootBoxRepository $lootBoxRepository): JsonResponse
     {
@@ -27,6 +48,8 @@ class LootBoxController extends AbstractController
                 'weapon' => $skinVariant->getSkin()->getWeapon(),
                 'quality' => $skinVariant->getQuality(),
                 'price' => $skinVariant->getPrice(),
+                'image' => $skinVariant->getSkin()->getImage(),
+                'dropRate' => (float) $skinVariant->getDropRate(),
             ];
         }
 
@@ -34,6 +57,7 @@ class LootBoxController extends AbstractController
             'id' => $lootBox->getId(),
             'name' => $lootBox->getName(),
             'price' => $lootBox->getPrice(),
+            'image' => $lootBox->getImage(),
             'creator' => $lootBox->getCreator()->getUsername(),
             'skins' => $skinsData,
         ]);

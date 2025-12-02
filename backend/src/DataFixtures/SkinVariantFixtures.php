@@ -17,21 +17,26 @@ class SkinVariantFixtures extends Fixture
             $variant = new SkinVariant();
             $variant->setSkin($skin);
             $variant->setQuality($skin->getRarity());
+
             $variant->setPrice(match($skin->getRarity()) {
-                'Red' => '10.00',
-                'Pink' => '5.00',
-                'Purple' => '2.50',
-                'Blue' => '1.00',
-                default => '0.50'
+                'Red'    => '250',
+                'Pink'   => '60',
+                'Purple' => '15',
+                'Blue'   => '2',
+                default  => '1'
             });
-            $variant->setStock(10);
+
+            $variant->setStock(20);
+
             $variant->setDropRate(match($skin->getRarity()) {
-                'Red' => '0.0100',
-                'Pink' => '0.0500',
-                'Purple' => '0.1500',
-                'Blue' => '0.5000',
-                default => '0.1000'
+                'Red'    => 0.05,
+                'Pink'   => 0.15,
+                'Purple' => 0.35,
+                'Blue'   => 0.45,
+                default  => 0.10
             });
+
+
             $variant->setIsOwned(false);
             $manager->persist($variant);
         }

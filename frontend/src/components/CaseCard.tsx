@@ -17,7 +17,10 @@ export default function CaseCard({
 }: ImageCardProps) {
   return (
     <div
-      className={`relative w-[40%] rounded-xl overflow-hidden mx-2 ${className} md:w-[25%] xl:w-[15%]`}>
+      className={`relative w-[40%] rounded-xl overflow-hidden mx-auto 
+                  transition-transform duration-300 hover:scale-105
+                  ${className} md:w-[25%] xl:w-65`}
+    >
       <Image
         src={background}
         alt={titleBottom}
