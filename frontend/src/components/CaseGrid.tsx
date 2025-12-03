@@ -26,25 +26,21 @@ export default function CasesGrid() {
     router.push(`/openCase/${id}`);
   };
 
-  const rows = [
-    cases.slice(0, 5),
-    cases.slice(5, 10),
-    cases.slice(10, 15),
-  ];
+  const rows = [cases.slice(0, 5), cases.slice(5, 10), cases.slice(10, 15)];
 
   return (
     <div className="flex flex-col gap-10 xl:w-full">
       {rows.map((row, rowIndex) => (
         <div key={rowIndex}>
-          <h2 className="text-white text-xl font-medium text-center mb-5">
+          <h1 className="text-2xl md:text-4xl font-bold text-center my-5 tracking-wide uppercase bg-clip-text text-transparent bg-linear-to-r from-yellow-400 via-yellow-300 to-orange-400 drop-shadow-xl">
             Collection {rowIndex + 1}
-          </h2>
-          <div className="flex gap-3 justify-center xl:w-full">
+          </h1>
+          <div className="flex flex-wrap gap-3 justify-center | xl:w-full xl:flex-nowrap">
             {row.map((c) => (
               <div
                 key={c.id}
                 onClick={() => handleClick(c.id)}
-                className="cursor-pointer flex-none w-[40%] md:w-[25%] xl:w-[19%]"
+                className="cursor-pointer flex-none w-[45%] md:w-[45%] xl:w-[19%]"
               >
                 <CaseCard
                   background={c.image}

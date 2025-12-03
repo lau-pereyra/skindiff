@@ -27,31 +27,23 @@ export default function CaseOpeningPage() {
   const [lootbox, setLootbox] = useState<LootBoxResponse | null>(null);
   const [error, setError] = useState<string | null>(null);
 
-  // saldo del usuario
   const [userBalance, setUserBalance] = useState<number>(0);
 
-  // spin
   const scrollRef = useRef<HTMLDivElement | null>(null);
   const [isSpinning, setIsSpinning] = useState(false);
   const [items, setItems] = useState<ApiSkin[]>([]);
   const [winningSkin, setWinningSkin] = useState<ApiSkin | null>(null);
 
-  // ================================
-  //    🔥 FETCH USER BALANCE
-  // ================================
+
   useEffect(() => {
     const fetchUser = async () => {
       const res = await fetch("http://localhost:8000/api/user/1");
       const data = await res.json();
       setUserBalance(data.balance);
     };
-
     fetchUser();
   }, []);
 
-  // ================================
-  //    🔥 FETCH A LA CAJA
-  // ================================
   useEffect(() => {
     if (!id) return;
 
@@ -63,32 +55,10 @@ export default function CaseOpeningPage() {
         const data: LootBoxResponse & { skins: ApiSkin[] } = await res.json();
         setLootbox(data);
 
-        const pickSkinByDropRate = (skins: ApiSkin[]): ApiSkin => {
-          const rand = Math.random();
-          let cumulative = 0;
-          for (const skin of skins) {
-            cumulative += skin.dropRate;
-            if (rand <= cumulative) return skin;
-          }
-          return skins[skins.length - 1];
-        };
-
-        const winner = pickSkinByDropRate(data.skins);
-
         const clones = Array(100)
           .fill(null)
           .map((_, i) => data.skins[i % data.skins.length]);
-
-        const shuffled = [...clones];
-        for (let i = shuffled.length - 1; i > 0; i--) {
-          const j = Math.floor(Math.random() * i);
-          [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
-        }
-
-        shuffled[20] = winner;
-
-        setItems(shuffled);
-        setWinningSkin(winner);
+        setItems(clones);
       } catch (err: any) {
         setError(err.message);
       }
@@ -97,68 +67,72 @@ export default function CaseOpeningPage() {
     fetchLootbox();
   }, [id]);
 
-  // ================================
-  //     🎰 SPIN + SALDO
-  // ================================
   const spin = async () => {
-    if (isSpinning || !winningSkin || !lootbox) return;
+    if (isSpinning || !lootbox) return;
 
-    // 1️⃣ verificar saldo
     if (userBalance < lootbox.price) {
       alert("No tienes suficiente saldo para abrir esta caja.");
       return;
     }
 
-    // 2️⃣ descontar del backend
     try {
       const res = await fetch("http://localhost:8000/api/user/remove-balance", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          userId: 1,
-          amount: lootbox.price,
-        }),
+        body: JSON.stringify({ userId: 1, amount: lootbox.price }),
       });
 
       const data = await res.json();
       if (!res.ok) throw new Error();
-
-      // actualizar saldo en frontend
       setUserBalance(data.newBalance);
     } catch (err) {
       alert("Error descontando saldo.");
       return;
     }
 
-    // 3️⃣ continuar con el spin
-    setIsSpinning(true);
+    const pickSkinByDropRate = (skins: ApiSkin[]): ApiSkin => {
+      const rand = Math.random();
+      let cumulative = 0;
+      for (const skin of skins) {
+        cumulative += skin.dropRate;
+        if (rand <= cumulative) return skin;
+      }
+      return skins[skins.length - 1];
+    };
 
+    const winner = pickSkinByDropRate(lootbox.skins);
+
+    const clones = Array(100)
+      .fill(null)
+      .map((_, i) => lootbox.skins[i % lootbox.skins.length]);
+
+    const shuffled = [...clones];
+    for (let i = shuffled.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * i);
+      [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+    }
+    shuffled[20] = winner;
+
+    setItems(shuffled);
+    setWinningSkin(winner);
+
+    setIsSpinning(true);
     const container = scrollRef.current;
     if (!container) return;
 
     const cardWidth = 180;
-
     function getTargetIndex(): number {
       const width = window.innerWidth;
       let min: number, max: number;
-
-      if (width <= 430) {
-        min = 11.3; max = 11.7;
-      } else if (width <= 768) {
-        min = 16.9; max = 17.5;
-      } else if (width <= 1024) {
-        min = 19.1; max = 19.9;
-      } else {
-        min = 21.4; max = 22.2;
-      }
-
+      if (width <= 430) { min = 11.3; max = 11.7; }
+      else if (width <= 768) { min = 16.9; max = 17.5; }
+      else if (width <= 1024) { min = 19.1; max = 19.9; }
+      else { min = 21.4; max = 22.2; }
       return min + Math.random() * (max - min);
     }
 
     const targetIndex = getTargetIndex();
-    const targetScroll =
-      targetIndex * cardWidth - container.clientWidth / 2 + cardWidth / 2;
-
+    const targetScroll = targetIndex * cardWidth - container.clientWidth / 2 + cardWidth / 2;
     let pos = 0;
     let velocity = 55 + Math.random() * 25;
 
@@ -180,12 +154,9 @@ export default function CaseOpeningPage() {
       const distance = targetScroll - pos;
       const totalDistance = targetScroll;
       const progress = Math.min(pos / totalDistance, 1);
-
       const ease = Math.pow(progress, 2);
       const baseSpeed = 45;
-
       velocity = baseSpeed * (1 - ease) + 1;
-
       pos += velocity;
       if (pos >= targetScroll) pos = targetScroll;
 
@@ -195,9 +166,9 @@ export default function CaseOpeningPage() {
         container.scrollLeft = targetScroll;
         setIsSpinning(false);
 
-        if (winningSkin) saveWinningSkin(winningSkin.id);
+        if (winner) saveWinningSkin(winner.id);
 
-        setTimeout(() => alert(`Ganaste: ${winningSkin.name}!`), 200);
+        setTimeout(() => alert(`Ganaste: ${winner.name}!`), 200);
         return;
       }
 
@@ -230,7 +201,7 @@ export default function CaseOpeningPage() {
         {lootbox.name}
       </h1>
 
-      {/* 💰 saldo */}
+      {/* saldo */}
       <p className="text-yellow-400 text-lg mb-4">
         Saldo: ${userBalance.toFixed(2)}
       </p>
@@ -292,7 +263,7 @@ export default function CaseOpeningPage() {
           .map((skin) => (
             <div
               key={skin.id}
-              className="relative cursor-pointer hover:scale-110 transition active:scale-95 rounded-lg p-2 card-corner-border"
+              className="relative cursor-pointer hover:scale-110 transition rounded-lg p-2 card-corner-border"
               style={{ background: rarityGradient[skin.quality] ?? "#333" }}
             >
               <div className="flex flex-col items-center">
@@ -301,7 +272,7 @@ export default function CaseOpeningPage() {
                   alt={skin.name}
                   width={150}
                   height={150}
-                  className="w-17 md:w-28 lg:w-32 xl:w-36 object-contain"
+                  className="w-40 md:w-45 lg:w-50 xl:w-50 object-contain"
                 />
 
                 <p className="text-center text-sm mt-2 text-white">

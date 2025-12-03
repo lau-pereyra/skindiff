@@ -110,11 +110,11 @@ export default function Navbar() {
               
               <NavigationMenuLink asChild>
                 
-                <Link href="/user">
+                <Link href="/login">
                   
                   <User
                     className={`size-6 ${
-                      isActive("/user") ? "colour-yellow" : "colour-white"
+                      isActive("/login") ? "colour-yellow" : "colour-white"
                     } lg:size-7`}
                   />
                 </Link>

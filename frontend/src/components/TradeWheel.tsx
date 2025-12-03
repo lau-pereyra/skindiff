@@ -14,7 +14,7 @@ export default function TradeWheel() {
 
   const [blueTeam, setBlueTeam] = useState<Skin[]>([]);
   const [redTeam, setRedTeam] = useState<Skin[]>([]);
-  const [showRedSkins, setShowRedSkins] = useState(false); // <-- Nuevo estado
+  const [showRedSkins, setShowRedSkins] = useState(false);
 
   const friction = 0.991;
   const animationRef = useRef<number>();
@@ -23,27 +23,25 @@ export default function TradeWheel() {
   const angVelLocalRef = useRef(0);
   const alertShownRef = useRef(false);
 
-  // Ejemplo de skins para cada equipo
   const blueSkins: Skin[] = [
-    { src: "/images/logos/white-logo.png", name: "Blue 1", team: "blue" },
-    { src: "/images/logos/white-logo.png", name: "Blue 2", team: "blue" },
-    { src: "/images/logos/white-logo.png", name: "Blue 3", team: "blue" },
+    { src: "https://steamcdn-a.akamaihd.net/apps/730/icons/econ/default_generated/weapon_knife_widowmaker_aq_oiled_light_large.795e56b68c0c7319470b7103b093dc48f9c47311.png", name: "Blue 1", team: "blue" },
+    { src: "https://steamcdn-a.akamaihd.net/apps/730/icons/econ/default_generated/weapon_knife_widowmaker_aq_oiled_light_large.795e56b68c0c7319470b7103b093dc48f9c47311.png", name: "Blue 2", team: "blue" },
+    { src: "https://steamcdn-a.akamaihd.net/apps/730/icons/econ/default_generated/weapon_knife_widowmaker_aq_oiled_light_large.795e56b68c0c7319470b7103b093dc48f9c47311.png", name: "Blue 3", team: "blue" },
   ];
   const redSkins: Skin[] = [
-    { src: "/images/logos/white-logo.png", name: "Red 1", team: "red" },
-    { src: "/images/logos/white-logo.png", name: "Red 2", team: "red" },
-    { src: "/images/logos/white-logo.png", name: "Red 3", team: "red" },
-    { src: "/images/logos/white-logo.png", name: "Red 1", team: "red" },
-    { src: "/images/logos/white-logo.png", name: "Red 2", team: "red" },
-    { src: "/images/logos/white-logo.png", name: "Red 3", team: "red" },
-    { src: "/images/logos/white-logo.png", name: "Red 1", team: "red" },
-    { src: "/images/logos/white-logo.png", name: "Red 2", team: "red" },
-    { src: "/images/logos/white-logo.png", name: "Red 3", team: "red" },
+    { src: "https://steamcdn-a.akamaihd.net/apps/730/icons/econ/default_generated/weapon_knife_widowmaker_aq_oiled_light_large.795e56b68c0c7319470b7103b093dc48f9c47311.png", name: "Red 1", team: "red" },
+    { src: "https://steamcdn-a.akamaihd.net/apps/730/icons/econ/default_generated/weapon_knife_widowmaker_aq_oiled_light_large.795e56b68c0c7319470b7103b093dc48f9c47311.png", name: "Red 2", team: "red" },
+    { src: "https://steamcdn-a.akamaihd.net/apps/730/icons/econ/default_generated/weapon_knife_widowmaker_aq_oiled_light_large.795e56b68c0c7319470b7103b093dc48f9c47311.png", name: "Red 3", team: "red" },
+    { src: "https://steamcdn-a.akamaihd.net/apps/730/icons/econ/default_generated/weapon_knife_widowmaker_aq_oiled_light_large.795e56b68c0c7319470b7103b093dc48f9c47311.png", name: "Red 1", team: "red" },
+    { src: "https://steamcdn-a.akamaihd.net/apps/730/icons/econ/default_generated/weapon_knife_widowmaker_aq_oiled_light_large.795e56b68c0c7319470b7103b093dc48f9c47311.png", name: "Red 2", team: "red" },
+    { src: "https://steamcdn-a.akamaihd.net/apps/730/icons/econ/default_generated/weapon_knife_widowmaker_aq_oiled_light_large.795e56b68c0c7319470b7103b093dc48f9c47311.png", name: "Red 3", team: "red" },
+    { src: "https://steamcdn-a.akamaihd.net/apps/730/icons/econ/default_generated/weapon_knife_widowmaker_aq_oiled_light_large.795e56b68c0c7319470b7103b093dc48f9c47311.png", name: "Red 1", team: "red" },
+    { src: "https://steamcdn-a.akamaihd.net/apps/730/icons/econ/default_generated/weapon_knife_widowmaker_aq_oiled_light_large.795e56b68c0c7319470b7103b093dc48f9c47311.png", name: "Red 2", team: "red" },
+    { src: "https://steamcdn-a.akamaihd.net/apps/730/icons/econ/default_generated/weapon_knife_widowmaker_aq_oiled_light_large.795e56b68c0c7319470b7103b093dc48f9c47311.png", name: "Red 3", team: "red" },
   ];
 
-  const allSkins = showRedSkins ? redSkins : blueSkins; // Cambia según estado
+  const allSkins = showRedSkins ? redSkins : blueSkins;
 
-  // ---- Función para reiniciar todo ----
   const resetEverything = useCallback(() => {
     setBlueTeam([]);
     setRedTeam([]);
@@ -53,7 +51,6 @@ export default function TradeWheel() {
     if (canvas) canvas.style.transform = `rotate(0rad)`;
   }, []);
 
-  // ---- Función para dibujar ruleta ----
   const drawWheel = useCallback(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -69,7 +66,7 @@ export default function TradeWheel() {
     if (total === 0) {
       ctx.beginPath();
       ctx.arc(rad, rad, rad, 0, 2 * Math.PI);
-      ctx.fillStyle = "#d1d5db";
+      ctx.fillStyle = "#364153";
       ctx.fill();
       return;
     }
@@ -103,7 +100,6 @@ export default function TradeWheel() {
     });
   }, [blueTeam, redTeam]);
 
-  // ---- Obtener equipo ganador ----
   const getWinningTeam = useCallback(() => {
     const totalSectors = blueTeam.length + redTeam.length;
     if (totalSectors === 0) return null;
@@ -121,7 +117,6 @@ export default function TradeWheel() {
     else return "red";
   }, [blueTeam.length, redTeam.length]);
 
-  // ---- Animación ----
   const animate = useCallback(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -168,7 +163,7 @@ export default function TradeWheel() {
         spinningRef.current = true;
         animationRef.current = requestAnimationFrame(animate);
       } else if (blueTeam.length === 0 || redTeam.length === 0) {
-        alert("Agrega al menos una skin a CADA equipo para girar la ruleta");
+        alert("Agrega al menos una skin a CADA lado para girar la ruleta");
       }
     };
 
@@ -179,7 +174,6 @@ export default function TradeWheel() {
     };
   }, [blueTeam.length, redTeam.length, animate]);
 
-  // ---- Manejo de clicks en skins ----
   const addSkin = (skin: Skin) => {
     if (skin.team === "blue") setBlueTeam((prev) => [...prev, skin]);
     if (skin.team === "red") setRedTeam((prev) => [...prev, skin]);
@@ -195,15 +189,15 @@ export default function TradeWheel() {
       {/* Ruleta arriba */}
       <div className="relative mx-auto w-[80%] md:w-full xl:w-full max-w-md">
         <div className="absolute top-1/4 md:top-1/3 left-1/2 transform -translate-x-1/2 -translate-y-1 z-10">
-          <div className="w-2 h-0 border-l-8 border-r-8 border-b-12 border-l-transparent border-r-transparent border-b-white"></div>
-          <div className="w-4 h-8 bg-white mx-auto"></div>
+          <div className="w-2 h-0 border-l-8 border-r-8 border-b-12 border-l-transparent border-r-transparent border-grey"></div>
+          <div className="w-4 h-8 bg-grey mx-auto"></div>
         </div>
         <canvas ref={canvasRef} width={500} height={500} className="w-full h-auto relative z-0"></canvas>
         <div
           ref={spinRef}
-          className="absolute w-22 h-22 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 xl:w-24 xl:h-24 bg-white rounded-full flex items-center justify-center cursor-pointer z-20"
+          className="absolute w-22 h-22 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 xl:w-24 xl:h-24 bg-grey text-white rounded-full flex items-center justify-center cursor-pointer z-20"
         >
-          SPIN
+          Mejorar
         </div>
       </div>
 
@@ -211,7 +205,7 @@ export default function TradeWheel() {
 <div className="flex flex-row gap-4 w-full">
   {/* Contenedor Azul */}
   <div className="flex flex-col items-center gap-2 w-1/2 h-50 | md:h-70">
-    <h3 className="text-blue-400 font-bold">Equipo Azul</h3>
+    <h3 className="text-blue-400 font-bold">Tu inventario</h3>
     <div className="bg-blue-900 p-2 rounded-md w-full h-full overflow-y-auto | md:w-60 md:max-w-60 md:max-h-50 md:h-50 | xl:w-80 xl:max-w-80 xl:max-h-60 xl:h-60">
       <div className="flex flex-wrap gap-2 justify-center">
         {blueTeam.map((skin, i) => (
@@ -228,7 +222,7 @@ export default function TradeWheel() {
 
   {/* Contenedor Rojo */}
   <div className="flex flex-col items-center gap-2 w-1/2 h-50 | md:h-70">
-    <h3 className="text-red-400 font-bold">Equipo Rojo</h3>
+    <h3 className="text-red-400 font-bold">Disponible</h3>
     <div className="bg-red-900 p-2 rounded-md w-full h-full overflow-y-auto | md:w-60 md:max-w-60 md:max-h-50 md:h-50 | xl:w-80 xl:max-w-80 xl:max-h-60 xl:h-60">
       <div className="flex flex-wrap gap-2 justify-center">
         {redTeam.map((skin, i) => (
@@ -245,25 +239,17 @@ export default function TradeWheel() {
 </div>
 
 
-
-
-
-
-
-
-
-      {/* Botón para cambiar de skins */}
       <div className="flex justify-center gap-4 mt-2">
         <button
           className="px-4 py-2 bg-gray-700 text-white rounded-md"
           onClick={() => setShowRedSkins(!showRedSkins)}
         >
-          {showRedSkins ? "Mostrar skins AZUL" : "Mostrar skins ROJO"}
+          {showRedSkins ? "Mostrar tu inventario" : "Mostrar disponibles"}
         </button>
       </div>
 
       {/* Skins disponibles abajo */}
-      <div className="bg-red-200 self-center flex flex-wrap gap-4 justify-center mt-2 p-2 w-full| md:w-120 | lg:w-150">
+      <div className="self-center flex flex-wrap gap-4 justify-center mt-2 p-2 w-full| md:w-120 | lg:w-150">
         {allSkins.map((skin, i) => (
           <div
             key={i}
@@ -278,5 +264,3 @@ export default function TradeWheel() {
     </div>
   );
 }
-
-//Practicamente estaria terminado todas las vistas

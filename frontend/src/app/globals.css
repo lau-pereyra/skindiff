@@ -1,5 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&display=swap');
 @import "tailwindcss";
-
 
 :root {
   --black: #060607;
@@ -7,8 +7,8 @@
   --grey: #202126;
   --yellow: #ffda08;
   --white: #f9f9f9;
+  font-family: 'Lexend';
 }
-
 
 .bg-black {
   background-color: var(--black);
@@ -28,6 +28,10 @@
 
 .bg-grey {
   background-color: var(--grey);
+}
+
+.border-grey {
+    border-bottom-color: var(--grey);
 }
 
 .colour-grey{
@@ -109,4 +113,3 @@
   flex-basis: 100%;
   flex: 1;
 }
-

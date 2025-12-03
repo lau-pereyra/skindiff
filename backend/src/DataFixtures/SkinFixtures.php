@@ -12,7 +12,7 @@ class SkinFixtures extends Fixture
     {
         ## RED
         $skin = new Skin();
-        $skin->setName("Motorcycle Gloves | Triangle Blue");
+        $skin->setName("Gloves | Triangle Blue");
         $skin->setWeapon("Gloves");
         $skin->setImage("https://steamcdn-a.akamaihd.net/apps/730/icons/econ/default_generated/motorcycle_gloves_motorcycle_triangle_blue_light_large.0fd19089bab85024b9458d7865e215d7d017fd84.png");
         $skin->setRarity("Red");
@@ -20,7 +20,7 @@ class SkinFixtures extends Fixture
 
         ## RED
         $skin = new Skin();
-        $skin->setName("Motorcycle Gloves | Checker Flag");
+        $skin->setName("Gloves | Checker Flag");
         $skin->setWeapon("Gloves");
         $skin->setImage("https://steamcdn-a.akamaihd.net/apps/730/icons/econ/default_generated/motorcycle_gloves_motorcycle_checker_flag_blue_green_light_large.d0a65fd2decfb2b5d4f8da4dfcd440771152d9fb.png");
         $skin->setRarity("Red");
@@ -28,7 +28,7 @@ class SkinFixtures extends Fixture
 
         ## RED
         $skin = new Skin();
-        $skin->setName("Specialist Gloves | Fade");
+        $skin->setName("Gloves | Fade");
         $skin->setWeapon("Gloves");
         $skin->setImage("https://steamcdn-a.akamaihd.net/apps/730/icons/econ/default_generated/specialist_gloves_specialist_fade_light_large.93080c3004ae36aa520d87fd0ceb04463298453c.png");
         $skin->setRarity("Red");
@@ -36,7 +36,7 @@ class SkinFixtures extends Fixture
 
         ## RED
         $skin = new Skin();
-        $skin->setName("Specialist Gloves | Orange White");
+        $skin->setName("Gloves | Orange White");
         $skin->setWeapon("Gloves");
         $skin->setImage("https://steamcdn-a.akamaihd.net/apps/730/icons/econ/default_generated/specialist_gloves_specialist_orange_white_light_large.7eeb02d84b30e312f32d56add0dc6263e5f027c2.png");
         $skin->setRarity("Red");
@@ -44,7 +44,7 @@ class SkinFixtures extends Fixture
 
         ## RED
         $skin = new Skin();
-        $skin->setName("Sporty Gloves | Slingshot");
+        $skin->setName("Gloves | Slingshot");
         $skin->setWeapon("Gloves");
         $skin->setImage("https://steamcdn-a.akamaihd.net/apps/730/icons/econ/default_generated/sporty_gloves_sporty_slingshot_light_large.31d32b99c02474d3c39dff0999d53bdc1249586d.png");
         $skin->setRarity("Red");
@@ -52,7 +52,7 @@ class SkinFixtures extends Fixture
 
         ## RED
         $skin = new Skin();
-        $skin->setName("Sporty Gloves | Poison Frog Blue White");
+        $skin->setName("Gloves | Poison Frog");
         $skin->setWeapon("Gloves");
         $skin->setImage("https://steamcdn-a.akamaihd.net/apps/730/icons/econ/default_generated/sporty_gloves_sporty_poison_frog_blue_white_light_large.cc4489cbac59f82ddb18c9a331a98bfd40627ee2.png");
         $skin->setRarity("Red");
@@ -60,7 +60,7 @@ class SkinFixtures extends Fixture
 
         ## RED
         $skin = new Skin();
-        $skin->setName("Sporty Gloves | Blue Pink");
+        $skin->setName("Gloves | Blue Pink");
         $skin->setWeapon("Gloves");
         $skin->setImage("https://steamcdn-a.akamaihd.net/apps/730/icons/econ/default_generated/sporty_gloves_sporty_blue_pink_light_large.0da7dccfde04268a4289ad4b6c00a23a124a624e.png");
         $skin->setRarity("Red");
@@ -68,7 +68,7 @@ class SkinFixtures extends Fixture
 
         ## RED
         $skin = new Skin();
-        $skin->setName("Sporty Gloves | Green");
+        $skin->setName("Gloves | Green");
         $skin->setWeapon("Gloves");
         $skin->setImage("https://steamcdn-a.akamaihd.net/apps/730/icons/econ/default_generated/sporty_gloves_sporty_green_light_large.356ff62954a4dc34cd1fe2e39e70fbb3a3468063.png");
         $skin->setRarity("Red");
@@ -76,7 +76,7 @@ class SkinFixtures extends Fixture
 
         ## RED
         $skin = new Skin();
-        $skin->setName("Sporty Gloves | Purple");
+        $skin->setName("Gloves | Purple");
         $skin->setWeapon("Gloves");
         $skin->setImage("https://steamcdn-a.akamaihd.net/apps/730/icons/econ/default_generated/sporty_gloves_sporty_purple_light_large.56ae5ad710e069f040d86caa5fac952fd35dbe48.png");
         $skin->setRarity("Red");
@@ -84,7 +84,7 @@ class SkinFixtures extends Fixture
 
         ## RED
         $skin = new Skin();
-        $skin->setName("Sporty Gloves | Black Webbing Yellow");
+        $skin->setName("Gloves | Black Webbing");
         $skin->setWeapon("Gloves");
         $skin->setImage("https://steamcdn-a.akamaihd.net/apps/730/icons/econ/default_generated/sporty_gloves_sporty_black_webbing_yellow_light_large.5d7b101eb7875c41cff58e0fa0c08a49f7303b50.png");
         $skin->setRarity("Red");
@@ -92,7 +92,7 @@ class SkinFixtures extends Fixture
 
         ## RED
         $skin = new Skin();
-        $skin->setName("Bayonet | Autotronic Fade");
+        $skin->setName("Bayonet | Fade");
         $skin->setWeapon("Knife");
         $skin->setImage("https://steamcdn-a.akamaihd.net/apps/730/icons/econ/default_generated/weapon_knife_widowmaker_am_marble_fade_widow_light_large.122c3dd61683bf749d2e7d4b759d3409a3293822.png");
         $skin->setRarity("Red");
@@ -100,7 +100,7 @@ class SkinFixtures extends Fixture
 
         ## RED
         $skin = new Skin();
-        $skin->setName("Bayonet | Autotronic Oiled");
+        $skin->setName("Bayonet | Oiled");
         $skin->setWeapon("Knife");
         $skin->setImage("https://steamcdn-a.akamaihd.net/apps/730/icons/econ/default_generated/weapon_knife_widowmaker_aq_oiled_light_large.795e56b68c0c7319470b7103b093dc48f9c47311.png");
         $skin->setRarity("Red");
@@ -108,7 +108,7 @@ class SkinFixtures extends Fixture
 
         ## RED
         $skin = new Skin();
-        $skin->setName("Bayonet | Autotronic Purple");
+        $skin->setName("Bayonet | Purple");
         $skin->setWeapon("Knife");
         $skin->setImage("https://steamcdn-a.akamaihd.net/apps/730/icons/econ/default_generated/weapon_knife_widowmaker_so_purple_light_large.8338e07caf8f6c129754b605709612b5e3d1679d.png");
         $skin->setRarity("Red");
@@ -116,7 +116,7 @@ class SkinFixtures extends Fixture
 
         ## RED
         $skin = new Skin();
-        $skin->setName("Karambit | Autotronic GS");
+        $skin->setName("Karambit | Autotronic");
         $skin->setWeapon("Knife");
         $skin->setImage("https://steamcdn-a.akamaihd.net/apps/730/icons/econ/default_generated/weapon_knife_karambit_gs_karam_autotronic_light_large.5af6c108ce38f71f0964f1bbd06bc48c1d3e5462.png");
         $skin->setRarity("Red");
@@ -140,7 +140,7 @@ class SkinFixtures extends Fixture
 
         ## RED
         $skin = new Skin();
-        $skin->setName("Karambit | Gamma Doppler Phase 1");
+        $skin->setName("Karambit | Doppler");
         $skin->setWeapon("Knife");
         $skin->setImage("https://steamcdn-a.akamaihd.net/apps/730/icons/econ/default_generated/weapon_knife_karambit_am_gamma_doppler_phase1_light_large.769cf2ab676ea2a7d7322c258f57bac8dca00336.png");
         $skin->setRarity("Red");
@@ -156,7 +156,7 @@ class SkinFixtures extends Fixture
 
         ## RED
         $skin = new Skin();
-        $skin->setName("Butterfly | Emerald Marbleized");
+        $skin->setName("Butterfly | Emerald");
         $skin->setWeapon("Knife");
         $skin->setImage("https://steamcdn-a.akamaihd.net/apps/730/icons/econ/default_generated/weapon_knife_butterfly_am_emerald_marbleized_light_large.92ea85ebc4ef4af38ea480c332353a31ec8947fd.png");
         $skin->setRarity("Red");
@@ -258,7 +258,7 @@ class SkinFixtures extends Fixture
         $skin->setRarity("Pink");
         $manager->persist($skin);
 
-## PINK 2
+        ## PINK 2
         $skin = new Skin();
         $skin->setName("AK-47 | Searing Rage");
         $skin->setWeapon("Rifle");
@@ -266,7 +266,7 @@ class SkinFixtures extends Fixture
         $skin->setRarity("Pink");
         $manager->persist($skin);
 
-## PINK 3
+        ## PINK 3
         $skin = new Skin();
         $skin->setName("USP-S | Jawbreaker");
         $skin->setWeapon("Pistol");
@@ -274,7 +274,7 @@ class SkinFixtures extends Fixture
         $skin->setRarity("Pink");
         $manager->persist($skin);
 
-## PINK 4
+        ## PINK 4
         $skin = new Skin();
         $skin->setName("Zeus x27 | Olympus");
         $skin->setWeapon("Pistol");
@@ -282,7 +282,7 @@ class SkinFixtures extends Fixture
         $skin->setRarity("Pink");
         $manager->persist($skin);
 
-## PINK 5
+        ## PINK 5
         $skin = new Skin();
         $skin->setName("AWP | Printstream");
         $skin->setWeapon("Sniper");
@@ -290,7 +290,7 @@ class SkinFixtures extends Fixture
         $skin->setRarity("Pink");
         $manager->persist($skin);
 
-## PINK 6
+        ## PINK 6
         $skin = new Skin();
         $skin->setName("M4A4 | Cyber Security");
         $skin->setWeapon("Rifle");
@@ -298,7 +298,7 @@ class SkinFixtures extends Fixture
         $skin->setRarity("Pink");
         $manager->persist($skin);
 
-## PINK 7
+        ## PINK 7
         $skin = new Skin();
         $skin->setName("Glock-18 | Eye Contact");
         $skin->setWeapon("Pistol");
@@ -306,7 +306,7 @@ class SkinFixtures extends Fixture
         $skin->setRarity("Pink");
         $manager->persist($skin);
 
-## PINK 8
+        ## PINK 8
         $skin = new Skin();
         $skin->setName("AK-47 | Phantom Disruptor");
         $skin->setWeapon("Rifle");
@@ -314,7 +314,7 @@ class SkinFixtures extends Fixture
         $skin->setRarity("Pink");
         $manager->persist($skin);
 
-## PINK 9
+        ## PINK 9
         $skin = new Skin();
         $skin->setName("MAC-10 | Nacre");
         $skin->setWeapon("SMG");
@@ -322,9 +322,9 @@ class SkinFixtures extends Fixture
         $skin->setRarity("Pink");
         $manager->persist($skin);
 
-## PINK 10
+        ## PINK 10
         $skin = new Skin();
-        $skin->setName("Desert Eagle | Mecha Industries");
+        $skin->setName("Desert Eagle | MechIndustries");
         $skin->setWeapon("Pistol");
         $skin->setImage("https://steamcdn-a.akamaihd.net/apps/730/icons/econ/default_generated/weapon_deagle_gs_deagle_mecha_light_large.e08c1fd8709f6b368956c41c68b17c15ff635635.png");
         $skin->setRarity("Pink");
@@ -636,7 +636,7 @@ class SkinFixtures extends Fixture
 
 ## PURPLE 4
         $skin = new Skin();
-        $skin->setName("MAG-7 | Nuclear Hot Orange");
+        $skin->setName("MAG-7 | Hot Orange");
         $skin->setWeapon("Shotgun");
         $skin->setImage("https://steamcdn-a.akamaihd.net/apps/730/icons/econ/default_generated/weapon_mag7_hy_nuclear_hotorange_light_large.35367773b8501fa045ad8c58387c6f48fc848045.png");
         $skin->setRarity("Purple");
@@ -644,7 +644,7 @@ class SkinFixtures extends Fixture
 
 ## PURPLE 5
         $skin = new Skin();
-        $skin->setName("AUG | Circuit Board Orange");
+        $skin->setName("AUG | Circuit Board");
         $skin->setWeapon("Rifle");
         $skin->setImage("https://steamcdn-a.akamaihd.net/apps/730/icons/econ/default_generated/weapon_aug_am_circuitboard_orange_light_large.da9f7304f48f9f02cdc452bf7761452f8fec6bc2.png");
         $skin->setRarity("Purple");
@@ -652,7 +652,7 @@ class SkinFixtures extends Fixture
 
 ## PURPLE 6
         $skin = new Skin();
-        $skin->setName("Desert Eagle | Seastorm Blood");
+        $skin->setName("Desert Eagle | Blood");
         $skin->setWeapon("Pistol");
         $skin->setImage("https://steamcdn-a.akamaihd.net/apps/730/icons/econ/default_generated/weapon_deagle_am_seastorm_blood_light_large.1e92a7e19fde014e5a70832a93b440e0c036d596.png");
         $skin->setRarity("Purple");
@@ -716,9 +716,9 @@ class SkinFixtures extends Fixture
 
 ## PURPLE 14
         $skin = new Skin();
-        $skin->setName("M4A1-S | Orange Accents");
+        $skin->setName("M4A1-S | Nitro");
         $skin->setWeapon("Rifle");
-        $skin->setImage("https://steamcdn-a.akamaihd.net/apps/730/icons/econ/default_generated/weapon_m4a1_silencer_so_orange_accents_light_large.625f58cdc5641f440ccf2fe866c3152f5803d1f2.png");
+        $skin->setImage("https://steamcdn-a.akamaihd.net/apps/730/icons/econ/default_generated/weapon_m4a1_silencer_so_orange_accents_light_large.625f58cdc5641f440ccf2fe866c3152b5803d1f2.png");
         $skin->setRarity("Purple");
         $manager->persist($skin);
 
@@ -748,7 +748,7 @@ class SkinFixtures extends Fixture
 
 ## PURPLE 18
         $skin = new Skin();
-        $skin->setName("Galil AR | Phoenix Tags Purple");
+        $skin->setName("Galil AR | Phoenix Tags");
         $skin->setWeapon("Rifle");
         $skin->setImage("https://steamcdn-a.akamaihd.net/apps/730/icons/econ/default_generated/weapon_galilar_sp_phoenix_tags_purple_light_large.6b71292ab21580860b1dd716c5ce956bc99132ec.png");
         $skin->setRarity("Purple");
@@ -804,7 +804,7 @@ class SkinFixtures extends Fixture
 
 ## PURPLE 25
         $skin = new Skin();
-        $skin->setName("AK-47 | Mesh Safety Orange");
+        $skin->setName("AK-47 | Mesh Safety");
         $skin->setWeapon("Rifle");
         $skin->setImage("https://steamcdn-a.akamaihd.net/apps/730/icons/econ/default_generated/weapon_ak47_hy_mesh_safetyorange_light_large.f4ee68bc3bbd972ded65ec36b66259199b7fafb7.png");
         $skin->setRarity("Purple");
@@ -860,7 +860,7 @@ class SkinFixtures extends Fixture
 
 ## PURPLE 32
         $skin = new Skin();
-        $skin->setName("M4A1 | Urban DDPat Red");
+        $skin->setName("M4A1 | Urban DDPat");
         $skin->setWeapon("Rifle");
         $skin->setImage("https://steamcdn-a.akamaihd.net/apps/730/icons/econ/default_generated/weapon_m4a1_hy_ddpat_urban_red_light_large.ecde1360b79a9d925495a523ee95eb9f4b4b17eb.png");
         $skin->setRarity("Purple");
@@ -892,7 +892,7 @@ class SkinFixtures extends Fixture
 
 ## PURPLE 36
         $skin = new Skin();
-        $skin->setName("AK-47 | Midnight Laminate");
+        $skin->setName("AK-47 | Laminate");
         $skin->setWeapon("Rifle");
         $skin->setImage("https://steamcommunity-a.akamaihd.net/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGIGz3UqlXOLrxM-vMGmW8VNxu5Dx60noTyLwlcK3wjFU6s2neq1pJeOQC2mE_v5jovFlSha_nBovp3PRnt36d36UOlUmCcF2TOZfsRC_ldW1ML625AbZ2dhHyn_7jSgauCtp_a9cBpVVSdXG/512fx384f");
         $skin->setRarity("Purple");
@@ -900,7 +900,7 @@ class SkinFixtures extends Fixture
 
 ## PURPLE 37
         $skin = new Skin();
-        $skin->setName("M4A1-S | Glitched Paint");
+        $skin->setName("M4A1-S | Glitched");
         $skin->setWeapon("Rifle");
         $skin->setImage("https://steamcommunity-a.akamaihd.net/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGIGz3UqlXOLrxM-vMGmW8VNxu5Dx60noTyL8ypexwjFS4_ega6F_H_iHMWaS0vpkseJ9cD66mxkYvzSCkpu3dSnCPFJxXJZ2RrEP4Ri8k4a1Yu_j7w3e3okTzXr92ytA5ilrsroDUr1lpPMn2xt0Zg/512fx384f");
         $skin->setRarity("Purple");
@@ -972,7 +972,7 @@ class SkinFixtures extends Fixture
 
 ## BLUE 6
         $skin = new Skin();
-        $skin->setName("P90 | Mesh Hot and Cold");
+        $skin->setName("P90 | Mesh");
         $skin->setWeapon("SMG");
         $skin->setImage("https://steamcdn-a.akamaihd.net/apps/730/icons/econ/default_generated/weapon_p90_sp_mesh_hot_and_cold_light_large.b1e759ec76815883bf3e293215e3858eaa0763b1.png");
         $skin->setRarity("Blue");
@@ -996,7 +996,7 @@ class SkinFixtures extends Fixture
 
 ## BLUE 9
         $skin = new Skin();
-        $skin->setName("Desert Eagle | Varicamo Urban");
+        $skin->setName("Desert Eagle | Varicamo");
         $skin->setWeapon("Pistol");
         $skin->setImage("https://steamcdn-a.akamaihd.net/apps/730/icons/econ/default_generated/weapon_deagle_hy_varicamo_urban_light_large.a9791d0046206f88085f2d0850ec577c6f535a47.png");
         $skin->setRarity("Blue");
@@ -1028,7 +1028,7 @@ class SkinFixtures extends Fixture
 
 ## BLUE 13
         $skin = new Skin();
-        $skin->setName("Nova | Hunter Blaze Orange");
+        $skin->setName("Nova | Hunter");
         $skin->setWeapon("Shotgun");
         $skin->setImage("https://steamcdn-a.akamaihd.net/apps/730/icons/econ/default_generated/weapon_nova_hy_hunter_blaze_orange_light_large.3aa81203583739ae361787f625976dee6b7a1f25.png");
         $skin->setRarity("Blue");
@@ -1052,7 +1052,7 @@ class SkinFixtures extends Fixture
 
 ## BLUE 16
         $skin = new Skin();
-        $skin->setName("M4A1 | Nuke Stripe Orange");
+        $skin->setName("M4A1 | Nuke Stripe");
         $skin->setWeapon("Rifle");
         $skin->setImage("https://steamcdn-a.akamaihd.net/apps/730/icons/econ/default_generated/weapon_m4a1_sp_nukestripe_orange_light_large.deb3995ec0bd7021cf33ca089f1d889fb92aba94.png");
         $skin->setRarity("Blue");
@@ -1076,7 +1076,7 @@ class SkinFixtures extends Fixture
 
 ## BLUE 19
         $skin = new Skin();
-        $skin->setName("Glock-18 | Nuclear Pattern1");
+        $skin->setName("Glock-18 | Nuclear1");
         $skin->setWeapon("Pistol");
         $skin->setImage("https://steamcdn-a.akamaihd.net/apps/730/icons/econ/default_generated/weapon_glock_am_nuclear_pattern1_glock_light_large.01e91d2930e04d43215becb90447b2ebec1cb8d9.png");
         $skin->setRarity("Blue");
@@ -1084,7 +1084,7 @@ class SkinFixtures extends Fixture
 
 ## BLUE 20
         $skin = new Skin();
-        $skin->setName("MP9 | Nuclear Pattern2");
+        $skin->setName("MP9 | Nuclear2");
         $skin->setWeapon("SMG");
         $skin->setImage("https://steamcdn-a.akamaihd.net/apps/730/icons/econ/default_generated/weapon_mp9_hy_nuclear_pattern2_mp9_light_large.d5f2b29c15286ea4c63cd60061d1073ec7e84087.png");
         $skin->setRarity("Blue");
@@ -1092,7 +1092,7 @@ class SkinFixtures extends Fixture
 
 ## BLUE 21
         $skin = new Skin();
-        $skin->setName("Tec-9 | Nuclear Skulls 5");
+        $skin->setName("Tec-9 | Nuclear Skulls");
         $skin->setWeapon("Pistol");
         $skin->setImage("https://steamcdn-a.akamaihd.net/apps/730/icons/econ/default_generated/weapon_tec9_hy_nuclear_skulls5_tec9_light_large.d83d7de4c10dbc5fae925a4cb531ca7a8deef3d1.png");
         $skin->setRarity("Blue");
@@ -1124,7 +1124,7 @@ class SkinFixtures extends Fixture
 
 ## BLUE 25
         $skin = new Skin();
-        $skin->setName("Desert Eagle | Crystallized Dark");
+        $skin->setName("Desert Eagle | Crystall");
         $skin->setWeapon("Pistol");
         $skin->setImage("https://steamcdn-a.akamaihd.net/apps/730/icons/econ/default_generated/weapon_deagle_am_crystallized_dark_light_large.2d7d753a893ec3f0a470af9690aa64dcecd7146f.png");
         $skin->setRarity("Blue");
@@ -1140,7 +1140,7 @@ class SkinFixtures extends Fixture
 
 ## BLUE 27
         $skin = new Skin();
-        $skin->setName("USP-S | Varicamo Night");
+        $skin->setName("USP-S | Varicamo");
         $skin->setWeapon("Pistol");
         $skin->setImage("https://steamcdn-a.akamaihd.net/apps/730/icons/econ/default_generated/weapon_usp_silencer_hy_varicamo_night_light_large.df1cac3f27ea81237acbc9d56137f5e3ddf072d5.png");
         $skin->setRarity("Blue");
@@ -1212,7 +1212,7 @@ class SkinFixtures extends Fixture
 
 ## BLUE 36
         $skin = new Skin();
-        $skin->setName("USP-S | Mesh Safety Red");
+        $skin->setName("USP-S | Mesh Safety");
         $skin->setWeapon("Pistol");
         $skin->setImage("https://steamcdn-a.akamaihd.net/apps/730/icons/econ/default_generated/weapon_usp_silencer_sp_mesh_safetyred_light_large.2236c5b787e251c103ddf44209b4b7731b3d9a43.png");
         $skin->setRarity("Blue");
@@ -1228,7 +1228,7 @@ class SkinFixtures extends Fixture
 
 ## BLUE 38
         $skin = new Skin();
-        $skin->setName("Galil AR | Geometric Steps");
+        $skin->setName("Galil AR | Geometric");
         $skin->setWeapon("Rifle");
         $skin->setImage("https://steamcdn-a.akamaihd.net/apps/730/icons/econ/default_generated/weapon_galilar_am_geometric_steps_light_large.fd64d3b26b97da3c03ab009e91d3f53c95e86cc0.png");
         $skin->setRarity("Blue");
@@ -1236,7 +1236,7 @@ class SkinFixtures extends Fixture
 
 ## BLUE 39
         $skin = new Skin();
-        $skin->setName("MP9 | Mirage Flowers Metallic");
+        $skin->setName("MP9 | Mirage Flowers");
         $skin->setWeapon("SMG");
         $skin->setImage("https://steamcdn-a.akamaihd.net/apps/730/icons/econ/default_generated/weapon_mp9_am_mirage_flowers_metalic_light_large.19bdfea08b854122c4e7e71852bddda9a59ed3cd.png");
         $skin->setRarity("Blue");
@@ -1244,9 +1244,9 @@ class SkinFixtures extends Fixture
 
 ## BLUE 40
         $skin = new Skin();
-        $skin->setName("UMP-45 | Bloom Blue");
+        $skin->setName("UMP-45 | Delusion");
         $skin->setWeapon("SMG");
-        $skin->setImage("https://steamcdn-a.akamaihd.net/apps/730/icons/econ/default_generated/weapon_ump45_hy_bloom_blue_light_large.0dca4cee1f2a673e5e4a8b4b4f2a1cbb16677c6e.png");
+        $skin->setImage("https://steamcdn-a.akamaihd.net/apps/730/icons/econ/default_generated/weapon_ump45_sp_ump45_d-visions_light_large.33ae7e9e8bf24ee97f4f3d3ee113e51782a756fa.png");
         $skin->setRarity("Blue");
         $manager->persist($skin);
 
