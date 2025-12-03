@@ -1,0 +1,6 @@
+{
+    "require": {
+        "lexik/jwt-authentication-bundle": "^3.1",
+        "gesdinet/jwt-refresh-token-bundle": "^1.5"
+    }
+}
