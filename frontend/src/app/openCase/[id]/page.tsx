@@ -25,7 +25,7 @@ interface LootBoxResponse {
 
 export default function CaseOpeningPage() {
   const { id } = useParams();
-  const { user, refreshUser } = useAuth();
+  const { user, refreshUser, accessToken } = useAuth();
   const [lootbox, setLootbox] = useState<LootBoxResponse | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [userBalance, setUserBalance] = useState<number>(user?.balance ?? 0);
@@ -35,7 +35,6 @@ export default function CaseOpeningPage() {
   const [items, setItems] = useState<ApiSkin[]>([]);
   const [winningSkin, setWinningSkin] = useState<ApiSkin | null>(null);
 
-  // Cargamos lootbox una sola vez
   useEffect(() => {
     if (!id) return;
 
@@ -58,117 +57,115 @@ export default function CaseOpeningPage() {
   }, [id]);
   
   const spin = async () => {
-    if (isSpinning || !lootbox || !user) return;
+  if (isSpinning || !lootbox || !user || !accessToken) return;
 
-    if (userBalance < lootbox.price) {
-      alert("No tienes suficiente saldo para abrir esta caja.");
-      return;
-    }
-
-    try {
-      // Descontamos saldo
-      const res = await fetch("http://localhost:8000/api/user/remove-balance", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ userId: user.id, amount: lootbox.price }),
-      });
-      if (!res.ok) throw new Error();
-      
-      // Actualizamos balance localmente
-      // setUserBalance(prev => prev - lootbox.price);
-      await refreshUser(); // opcional, si quieres sincronizar contexto
-    } catch (err) {
-      alert("Error descontando saldo.");
-      return;
-    }
-
-    // Elegimos skin ganador
-    const pickSkinByDropRate = (skins: ApiSkin[]): ApiSkin => {
-      const rand = Math.random();
-      let cumulative = 0;
-      for (const skin of skins) {
-        cumulative += skin.dropRate;
-        if (rand <= cumulative) return skin;
-      }
-      return skins[skins.length - 1];
-    };
-
-    const winner = pickSkinByDropRate(lootbox.skins);
-
-    const clones = Array(100).fill(null).map((_, i) => lootbox.skins[i % lootbox.skins.length]);
-    const shuffled = [...clones];
-    for (let i = shuffled.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * i);
-      [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
-    }
-    shuffled[20] = winner;
-
-    setItems(shuffled);
-    setWinningSkin(winner);
-
-    setIsSpinning(true);
-    const container = scrollRef.current;
-    if (!container) return;
-
-    const cardWidth = 180;
-    function getTargetIndex(): number {
-      const width = window.innerWidth;
-      let min: number, max: number;
-      if (width <= 430) { min = 11.3; max = 11.7; }
-      else if (width <= 768) { min = 16.9; max = 17.5; }
-      else if (width <= 1024) { min = 19.1; max = 19.9; }
-      else { min = 21.4; max = 22.2; }
-      return min + Math.random() * (max - min);
-    }
-
-    const targetIndex = getTargetIndex();
-    const targetScroll = targetIndex * cardWidth - container.clientWidth / 2 + cardWidth / 2;
-    let pos = 0;
-    let velocity = 55 + Math.random() * 25;
-
-    const saveWinningSkin = async (skinId: number) => {
-  try {
-    await fetch("http://localhost:8000/api/user/add-skin", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ 
-        skinVariantId: skinId, 
-        userId: user?.id 
-      }),
-    });
-  } catch (err) {
-    console.error("Error guardando skin:", err);
+  if (user.balance < lootbox.price) {
+    alert("No tienes suficiente saldo para abrir esta caja.");
+    return;
   }
-};
+  try {
+    const res = await fetch("/api/user/remove-balance", {
+      method: "POST",
+      headers: { 
+        "Content-Type": "application/json",
+        "Authorization": `Bearer ${accessToken}`
+      },
+      body: JSON.stringify({ amount: lootbox.price }),
+    });
 
+    if (!res.ok) throw new Error("Error descontando saldo");
 
-    const animate = () => {
-      const distance = targetScroll - pos;
-      const totalDistance = targetScroll;
-      const progress = Math.min(pos / totalDistance, 1);
-      const ease = Math.pow(progress, 2);
-      const baseSpeed = 45;
-      velocity = baseSpeed * (1 - ease) + 1;
-      pos += velocity;
-      if (pos >= targetScroll) pos = targetScroll;
+    await refreshUser(); 
+  } catch (err) {
+    alert(err);
+    return;
+  }
+  const pickSkinByDropRate = (skins: ApiSkin[]): ApiSkin => {
+    const rand = Math.random();
+    let cumulative = 0;
+    for (const skin of skins) {
+      cumulative += skin.dropRate;
+      if (rand <= cumulative) return skin;
+    }
+    return skins[skins.length - 1];
+  };
 
-      container.scrollLeft = pos;
+  const winner = pickSkinByDropRate(lootbox.skins);
 
-      if (Math.abs(distance) < 1) {
-        container.scrollLeft = targetScroll;
-        setIsSpinning(false);
+  const clones = Array(100).fill(null).map((_, i) => lootbox.skins[i % lootbox.skins.length]);
+  const shuffled = [...clones];
+  for (let i = shuffled.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * i);
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+  }
+  shuffled[20] = winner;
 
-        if (winner) saveWinningSkin(winner.id);
+  setItems(shuffled);
+  setWinningSkin(winner);
 
-        setTimeout(() => alert(`¡Ganaste: ${winner.name}!`), 200);
-        return;
-      }
+  setIsSpinning(true);
+  const container = scrollRef.current;
+  if (!container) return;
 
-      requestAnimationFrame(animate);
-    };
+  const cardWidth = 180;
+  function getTargetIndex(): number {
+    const width = window.innerWidth;
+    let min: number, max: number;
+    if (width <= 430) { min = 11.3; max = 11.7; }
+    else if (width <= 768) { min = 16.9; max = 17.5; }
+    else if (width <= 1024) { min = 19.1; max = 19.9; }
+    else { min = 21.4; max = 22.2; }
+    return min + Math.random() * (max - min);
+  }
+
+  const targetIndex = getTargetIndex();
+  const targetScroll = targetIndex * cardWidth - container.clientWidth / 2 + cardWidth / 2;
+  let pos = 0;
+  let velocity = 55 + Math.random() * 25;
+
+  const saveWinningSkin = async (skinId: number) => {
+    try {
+      await fetch("/api/user/add-skin", {
+        method: "POST",
+        headers: { 
+          "Content-Type": "application/json",
+          "Authorization": `Bearer ${accessToken}`
+        },
+        body: JSON.stringify({ skinVariantId: skinId }),
+      });
+    } catch (err) {
+      console.error("Error guardando skin:", err);
+    }
+  };
+
+  const animate = () => {
+    const distance = targetScroll - pos;
+    const totalDistance = targetScroll;
+    const progress = Math.min(pos / totalDistance, 1);
+    const ease = Math.pow(progress, 2);
+    const baseSpeed = 45;
+    velocity = baseSpeed * (1 - ease) + 1;
+    pos += velocity;
+    if (pos >= targetScroll) pos = targetScroll;
+
+    container.scrollLeft = pos;
+
+    if (Math.abs(distance) < 1) {
+      container.scrollLeft = targetScroll;
+      setIsSpinning(false);
+
+      if (winner) saveWinningSkin(winner.id);
+
+      setTimeout(() => alert(`¡Ganaste: ${winner.name}!`), 200);
+      return;
+    }
 
     requestAnimationFrame(animate);
   };
+
+  requestAnimationFrame(animate);
+};
+
 
   if (error) return <p className="text-red-500">{error}</p>;
   if (!lootbox) return <p className="text-white p-10">Cargando caja...</p>;

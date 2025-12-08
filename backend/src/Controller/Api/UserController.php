@@ -46,28 +46,26 @@ public function getUserData(User $user): JsonResponse
 
 
     #[Route('/remove-balance', name: 'api_user_remove_balance', methods: ['POST'])]
-    public function removeBalance(Request $request): JsonResponse
-    {
-        $data = json_decode($request->getContent(), true);
+    public function removeBalance(Request $request): JsonResponse{
+        $user = $this->getUser();
 
-        $userId = $data['userId'] ?? null;
-        $amount = (float)($data['amount'] ?? 0);
-
-        if (!$userId || $amount <= 0) {
-            return $this->json(['error' => 'Datos inválidos'], 400);
+        if (!$user) {
+            return $this->json(['error' => 'No autenticado'], 401);
         }
 
-        $user = $this->em->getRepository(User::class)->find($userId);
-        if (!$user) return $this->json(['error' => 'Usuario no encontrado'], 404);
+        $data = json_decode($request->getContent(), true);
+        $amount = (float)($data['amount'] ?? 0);
+
+        if ($amount <= 0) {
+            return $this->json(['error' => 'Cantidad inválida'], 400);
+        }
 
         $balance = (float)$user->getBalance();
-
         if ($balance < $amount) {
             return $this->json(['error' => 'Saldo insuficiente'], 403);
         }
 
         $user->setBalance($balance - $amount);
-
         $this->em->persist($user);
         $this->em->flush();
 
@@ -75,21 +73,23 @@ public function getUserData(User $user): JsonResponse
             'success' => true,
             'newBalance' => (float)$user->getBalance(),
         ]);
-    }
+}
 
-    #[Route('/add-skin', name: 'api_user_add_skin', methods: ['POST'])]
+#[Route('/add-skin', name: 'api_user_add_skin', methods: ['POST'])]
 public function addSkin(Request $request): JsonResponse
 {
+    $user = $this->getUser();
+    if (!$user) {
+        return $this->json(['error' => 'No autenticado'], 401);
+    }
+
     $data = json_decode($request->getContent(), true);
-    $userId = $data['userId'] ?? null;
     $skinId = $data['skinVariantId'] ?? null;
 
-    if (!$userId || !$skinId) return $this->json(['error' => 'Datos inválidos'], 400);
+    if (!$skinId) return $this->json(['error' => 'Datos inválidos'], 400);
 
-    $user = $this->em->getRepository(User::class)->find($userId);
     $skinVariant = $this->em->getRepository(SkinVariant::class)->find($skinId);
-
-    if (!$user || !$skinVariant) return $this->json(['error' => 'Usuario o Skin no encontrado'], 404);
+    if (!$skinVariant) return $this->json(['error' => 'Skin no encontrada'], 404);
 
     $skinVariant->setOwner($user);
     $skinVariant->setIsOwned(true);
@@ -97,7 +97,6 @@ public function addSkin(Request $request): JsonResponse
     $this->em->persist($skinVariant);
     $this->em->flush();
 
-    // Devuelve toda la info necesaria para el frontend
     return $this->json([
         'success' => true,
         'skin' => [
@@ -109,6 +108,7 @@ public function addSkin(Request $request): JsonResponse
         ]
     ]);
 }
+
 
 
 }

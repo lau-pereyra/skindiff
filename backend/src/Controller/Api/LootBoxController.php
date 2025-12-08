@@ -66,57 +66,47 @@ class LootBoxController extends AbstractController
     }
 
     #[Route('/create', name: 'api_lootbox_create', methods: ['POST'])]
-public function create(Request $request, EntityManagerInterface $em): JsonResponse
-{
-    $data = json_decode($request->getContent(), true);
+    public function create(Request $request, EntityManagerInterface $em): JsonResponse
+    {
+        $data = json_decode($request->getContent(), true);
 
-    if (!$data || !isset($data['name']) || !isset($data['skins']) || !isset($data['userId'])) {
-        return $this->json(['error' => 'Datos incompletos'], 400);
-    }
-
-    // Usamos el userId que envía el frontend
-    $user = $em->getRepository(User::class)->find($data['userId']);
-    if (!$user) {
-        return $this->json(['error' => 'Usuario no encontrado'], 404);
-    }
-
-    $lootBoxPrice = 12.0;
-
-    // if ($user->getBalance() < $lootBoxPrice) {
-    //     return $this->json(['error' => 'Saldo insuficiente'], 400);
-    // }
-
-    $lootBox = new LootBox();
-    $lootBox->setName($data['name']);
-    $lootBox->setCreator($user);
-    $lootBox->setPrice($lootBoxPrice);
-    $lootBox->setImage('https://steamcommunity-a.akamaihd.net/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJKz2lu_XsnXwtmkJjSU91dh8bj35VTqVBP4io_fq2wP7qr6bqI5cvHDCzfBlbcv57JqF3zrxRkj4W6Dwo34dy6QPQAoC5ZyW6dU5cxvklfG/256fx256f');
-
-    $skinVariantRepo = $em->getRepository(SkinVariant::class);
-
-    foreach ($data['skins'] as $skin) {
-        $variants = $skinVariantRepo->createQueryBuilder('v')
-            ->join('v.skin', 's')
-            ->where('s.id = :skinId')
-            ->setParameter('skinId', $skin['id'])
-            ->getQuery()
-            ->getResult();
-
-        if (!empty($variants)) {
-            shuffle($variants);
-            $lootBox->addSkin($variants[0]);
+        if (!$data || !isset($data['name']) || !isset($data['skins'])) {
+            return $this->json(['error' => 'Datos incompletos'], 400);
         }
-    }
 
-    // Descontamos el dinero del usuario correcto
-    // $user->setBalance($user->getBalance() - $lootBoxPrice);
+        $user = $this->getUser();
+        if (!$user) {
+            return $this->json(['error' => 'Usuario no autenticado'], 401);
+        }
 
-    $em->persist($lootBox);
-    $em->persist($user);
-    $em->flush();
+        $lootBoxPrice = 12.0;
 
-    return $this->json(['message' => 'Caja creada correctamente', 'id' => $lootBox->getId()]);
+        $lootBox = new LootBox();
+        $lootBox->setName($data['name']);
+        $lootBox->setCreator($user);
+        $lootBox->setPrice($lootBoxPrice);
+        $lootBox->setImage('https://steamcommunity-a.akamaihd.net/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJKz2lu_XsnXwtmkJjSU91dh8bj35VTqVBP4io_fq2wP7qr6bqI5cvHDCzfBlbcv57JqF3zrxRkj4W6Dwo34dy6QPQAoC5ZyW6dU5cxvklfG/256fx256f');
+
+        $skinVariantRepo = $em->getRepository(SkinVariant::class);
+
+        foreach ($data['skins'] as $skin) {
+            $variants = $skinVariantRepo->createQueryBuilder('v')
+                ->join('v.skin', 's')
+                ->where('s.id = :skinId')
+                ->setParameter('skinId', $skin['id'])
+                ->getQuery()
+                ->getResult();
+
+            if (!empty($variants)) {
+                shuffle($variants);
+                $lootBox->addSkin($variants[0]);
+            }
+        }
+
+        $em->persist($lootBox);
+        $em->persist($user);
+        $em->flush();
+
+        return $this->json(['message' => 'Caja creada correctamente', 'id' => $lootBox->getId()]);
 }
-
-
 }

@@ -14,7 +14,7 @@ interface Skin {
 
 export default function MakeCasePage() {
   const router = useRouter();
-  const { user } = useAuth(); // <-- obtenemos el usuario del contexto
+  const { user, accessToken } = useAuth();
   const [allSkins, setAllSkins] = useState<Skin[]>([]);
   const [filteredSkins, setFilteredSkins] = useState<Skin[]>([]);
   const [selectedSkins, setSelectedSkins] = useState<Skin[]>([]);
@@ -27,24 +27,26 @@ export default function MakeCasePage() {
 
   useEffect(() => {
     fetch("http://localhost:8000/api/skins/")
-      .then(res => res.json())
-      .then(data => {
+      .then((res) => res.json())
+      .then((data) => {
         setAllSkins(data);
         setFilteredSkins(data);
       })
-      .catch(err => console.error(err));
+      .catch((err) => console.error(err));
   }, []);
 
   const handleSelectSkin = (skin: Skin) => {
-    const countInCategory = selectedSkins.filter(s => s.category === skin.category).length;
+    const countInCategory = selectedSkins.filter(
+      (s) => s.category === skin.category
+    ).length;
     if (countInCategory >= MAX_SKINS[skin.category]) return;
     if (selectedSkins.length >= TOTAL_SKINS) return;
 
-    setSelectedSkins(prev => [...prev, skin]);
+    setSelectedSkins((prev) => [...prev, skin]);
   };
 
   const handleRemoveSkin = (indexToRemove: number) => {
-    setSelectedSkins(prev => prev.filter((_, i) => i !== indexToRemove));
+    setSelectedSkins((prev) => prev.filter((_, i) => i !== indexToRemove));
   };
 
   const handleBoxSelect = (index: number) => {
@@ -63,22 +65,31 @@ export default function MakeCasePage() {
     }
 
     const counts = { red: 0, pink: 0, purple: 0, blue: 0 };
-    selectedSkins.forEach(skin => counts[skin.category] += 1);
+    selectedSkins.forEach((skin) => (counts[skin.category] += 1));
 
-    if (counts.red !== 2 || counts.pink !== 3 || counts.purple !== 4 || counts.blue !== 6) {
-      setErrorMessage("Debe seleccionar exactamente: 2 rojas, 3 rosas, 4 púrpuras y 6 azules");
+    if (
+      counts.red !== 2 ||
+      counts.pink !== 3 ||
+      counts.purple !== 4 ||
+      counts.blue !== 6
+    ) {
+      setErrorMessage(
+        "Debe seleccionar exactamente: 2 rojas, 3 rosas, 4 púrpuras y 6 azules"
+      );
       return;
     }
 
     try {
       const res = await fetch("http://localhost:8000/api/lootbox/create", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${accessToken}`,
+        },
         body: JSON.stringify({
-          userId: user.id, // <-- ahora enviamos userId
           name: caseName,
-          skins: selectedSkins.map(skin => ({ id: skin.id }))
-        })
+          skins: selectedSkins.map((skin) => ({ id: skin.id })),
+        }),
       });
 
       const data = await res.json();
@@ -88,7 +99,6 @@ export default function MakeCasePage() {
         return;
       }
 
-      // Reseteamos todo
       setSelectedSkins([]);
       setCaseName("");
       setSelectedBox(null);
@@ -117,7 +127,11 @@ export default function MakeCasePage() {
             {[0, 1, 2].map((index) => (
               <div
                 key={index}
-                className={`cursor-pointer border-2 rounded-md overflow-hidden ${selectedBox === index ? "border-blue-500" : "border-transparent"}`}
+                className={`cursor-pointer border-2 rounded-md overflow-hidden ${
+                  selectedBox === index
+                    ? "border-blue-500"
+                    : "border-transparent"
+                }`}
                 onClick={() => handleBoxSelect(index)}
               >
                 <Image
@@ -135,9 +149,17 @@ export default function MakeCasePage() {
         {/* Panel de skins seleccionadas */}
         <div className="flex flex-col xl:gap-3 xl:flex-1">
           <div className="hidden overflow-y-auto bg-neutral-800 xl:p-4 rounded-md text-center text-white xl:flex flex-wrap xl:justify-center xl:items-center xl:gap-2 xl:h-100">
-            {selectedSkins.length === 0 && <p className="text-neutral-400 text-sm">No hay skins seleccionadas</p>}
+            {selectedSkins.length === 0 && (
+              <p className="text-neutral-400 text-sm">
+                No hay skins seleccionadas
+              </p>
+            )}
             {selectedSkins.map((skin, index) => (
-              <div key={index} className="cursor-pointer" onClick={() => handleRemoveSkin(index)}>
+              <div
+                key={index}
+                className="cursor-pointer"
+                onClick={() => handleRemoveSkin(index)}
+              >
                 <Image
                   src={skin.src}
                   alt={skin.name}
@@ -149,7 +171,9 @@ export default function MakeCasePage() {
             ))}
           </div>
 
-          {errorMessage && <p className="text-red-500 text-center mb-2">{errorMessage}</p>}
+          {errorMessage && (
+            <p className="text-red-500 text-center mb-2">{errorMessage}</p>
+          )}
 
           <button
             className="bg-blue-600 text-white px-6 py-2 my-4 rounded-md font-semibold hover:bg-blue-700 transition w-fit self-center"
@@ -159,9 +183,17 @@ export default function MakeCasePage() {
           </button>
 
           <div className="xl:hidden bg-neutral-800 rounded-md text-center text-white overflow-y-auto flex flex-wrap self-center justify-center items-center gap-2 p-3 w-90 h-40 md:p-1 md:w-130 md:h-60 lg:p-6 lg:w-140 lg:h-65">
-            {selectedSkins.length === 0 && <p className="text-neutral-400 text-sm md:text-lg">No hay skins seleccionadas</p>}
+            {selectedSkins.length === 0 && (
+              <p className="text-neutral-400 text-sm md:text-lg">
+                No hay skins seleccionadas
+              </p>
+            )}
             {selectedSkins.map((skin, index) => (
-              <div key={index} className="cursor-pointer" onClick={() => handleRemoveSkin(index)}>
+              <div
+                key={index}
+                className="cursor-pointer"
+                onClick={() => handleRemoveSkin(index)}
+              >
                 <Image
                   src={skin.src}
                   alt={skin.name}
@@ -178,8 +210,13 @@ export default function MakeCasePage() {
       <SkinFilter
         onFilter={(name, category) => {
           const filtered = allSkins.filter((skin) => {
-            const matchesName = skin.name.toLowerCase().includes(name.toLowerCase());
-            const matchesCategory = category && category !== "all" ? skin.category === category : true;
+            const matchesName = skin.name
+              .toLowerCase()
+              .includes(name.toLowerCase());
+            const matchesCategory =
+              category && category !== "all"
+                ? skin.category === category
+                : true;
             return matchesName && matchesCategory;
           });
           setFilteredSkins(filtered);
@@ -188,7 +225,11 @@ export default function MakeCasePage() {
 
       <div className="flex flex-wrap justify-center gap-3 w-100 h-fit md:w-[80%] lg:w-[70%] xl:w-[80%] xl:gap-5">
         {filteredSkins.map((skin, index) => (
-          <div key={index} className="m-auto cursor-pointer hover:scale-110 transition" onClick={() => handleSelectSkin(skin)}>
+          <div
+            key={index}
+            className="m-auto cursor-pointer hover:scale-110 transition"
+            onClick={() => handleSelectSkin(skin)}
+          >
             <Image
               src={skin.src}
               alt={skin.name}
