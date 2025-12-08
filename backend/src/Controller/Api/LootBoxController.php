@@ -70,20 +70,21 @@ public function create(Request $request, EntityManagerInterface $em): JsonRespon
 {
     $data = json_decode($request->getContent(), true);
 
-    if (!$data || !isset($data['name']) || !isset($data['skins'])) {
+    if (!$data || !isset($data['name']) || !isset($data['skins']) || !isset($data['userId'])) {
         return $this->json(['error' => 'Datos incompletos'], 400);
     }
 
-    $user = $em->getRepository(User::class)->find(1);
+    // Usamos el userId que envía el frontend
+    $user = $em->getRepository(User::class)->find($data['userId']);
     if (!$user) {
         return $this->json(['error' => 'Usuario no encontrado'], 404);
     }
 
     $lootBoxPrice = 12.0;
 
-    if ($user->getBalance() < $lootBoxPrice) {
-        return $this->json(['error' => 'Saldo insuficiente'], 400);
-    }
+    // if ($user->getBalance() < $lootBoxPrice) {
+    //     return $this->json(['error' => 'Saldo insuficiente'], 400);
+    // }
 
     $lootBox = new LootBox();
     $lootBox->setName($data['name']);
@@ -107,7 +108,8 @@ public function create(Request $request, EntityManagerInterface $em): JsonRespon
         }
     }
 
-    $user->setBalance($user->getBalance() - $lootBoxPrice);
+    // Descontamos el dinero del usuario correcto
+    // $user->setBalance($user->getBalance() - $lootBoxPrice);
 
     $em->persist($lootBox);
     $em->persist($user);
@@ -115,5 +117,6 @@ public function create(Request $request, EntityManagerInterface $em): JsonRespon
 
     return $this->json(['message' => 'Caja creada correctamente', 'id' => $lootBox->getId()]);
 }
+
 
 }

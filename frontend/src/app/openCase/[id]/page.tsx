@@ -3,6 +3,7 @@
 import { useEffect, useState, useRef } from "react";
 import { useParams } from "next/navigation";
 import Image from "next/image";
+import { useAuth } from "@/app/context/AuthContext";
 
 interface ApiSkin {
   id: number;
@@ -24,26 +25,17 @@ interface LootBoxResponse {
 
 export default function CaseOpeningPage() {
   const { id } = useParams();
+  const { user, refreshUser } = useAuth();
   const [lootbox, setLootbox] = useState<LootBoxResponse | null>(null);
   const [error, setError] = useState<string | null>(null);
-
-  const [userBalance, setUserBalance] = useState<number>(0);
+  const [userBalance, setUserBalance] = useState<number>(user?.balance ?? 0);
 
   const scrollRef = useRef<HTMLDivElement | null>(null);
   const [isSpinning, setIsSpinning] = useState(false);
   const [items, setItems] = useState<ApiSkin[]>([]);
   const [winningSkin, setWinningSkin] = useState<ApiSkin | null>(null);
 
-
-  useEffect(() => {
-    const fetchUser = async () => {
-      const res = await fetch("http://localhost:8000/api/user/1");
-      const data = await res.json();
-      setUserBalance(data.balance);
-    };
-    fetchUser();
-  }, []);
-
+  // Cargamos lootbox una sola vez
   useEffect(() => {
     if (!id) return;
 
@@ -52,12 +44,10 @@ export default function CaseOpeningPage() {
         const res = await fetch(`http://localhost:8000/api/lootbox/${id}`);
         if (!res.ok) throw new Error("No se encontró la caja");
 
-        const data: LootBoxResponse & { skins: ApiSkin[] } = await res.json();
+        const data: LootBoxResponse = await res.json();
         setLootbox(data);
 
-        const clones = Array(100)
-          .fill(null)
-          .map((_, i) => data.skins[i % data.skins.length]);
+        const clones = Array(100).fill(null).map((_, i) => data.skins[i % data.skins.length]);
         setItems(clones);
       } catch (err: any) {
         setError(err.message);
@@ -66,9 +56,9 @@ export default function CaseOpeningPage() {
 
     fetchLootbox();
   }, [id]);
-
+  
   const spin = async () => {
-    if (isSpinning || !lootbox) return;
+    if (isSpinning || !lootbox || !user) return;
 
     if (userBalance < lootbox.price) {
       alert("No tienes suficiente saldo para abrir esta caja.");
@@ -76,20 +66,23 @@ export default function CaseOpeningPage() {
     }
 
     try {
+      // Descontamos saldo
       const res = await fetch("http://localhost:8000/api/user/remove-balance", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ userId: 1, amount: lootbox.price }),
+        body: JSON.stringify({ userId: user.id, amount: lootbox.price }),
       });
-
-      const data = await res.json();
       if (!res.ok) throw new Error();
-      setUserBalance(data.newBalance);
+      
+      // Actualizamos balance localmente
+      // setUserBalance(prev => prev - lootbox.price);
+      await refreshUser(); // opcional, si quieres sincronizar contexto
     } catch (err) {
       alert("Error descontando saldo.");
       return;
     }
 
+    // Elegimos skin ganador
     const pickSkinByDropRate = (skins: ApiSkin[]): ApiSkin => {
       const rand = Math.random();
       let cumulative = 0;
@@ -102,10 +95,7 @@ export default function CaseOpeningPage() {
 
     const winner = pickSkinByDropRate(lootbox.skins);
 
-    const clones = Array(100)
-      .fill(null)
-      .map((_, i) => lootbox.skins[i % lootbox.skins.length]);
-
+    const clones = Array(100).fill(null).map((_, i) => lootbox.skins[i % lootbox.skins.length]);
     const shuffled = [...clones];
     for (let i = shuffled.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * i);
@@ -137,18 +127,20 @@ export default function CaseOpeningPage() {
     let velocity = 55 + Math.random() * 25;
 
     const saveWinningSkin = async (skinId: number) => {
-      try {
-        const res = await fetch("http://localhost:8000/api/user/add-skin", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ skinVariantId: skinId, userId: 1 }),
-        });
-        const data = await res.json();
-        console.log("Skin guardada:", data);
-      } catch (err) {
-        console.error("Error guardando skin:", err);
-      }
-    };
+  try {
+    await fetch("http://localhost:8000/api/user/add-skin", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ 
+        skinVariantId: skinId, 
+        userId: user?.id 
+      }),
+    });
+  } catch (err) {
+    console.error("Error guardando skin:", err);
+  }
+};
+
 
     const animate = () => {
       const distance = targetScroll - pos;
@@ -168,7 +160,7 @@ export default function CaseOpeningPage() {
 
         if (winner) saveWinningSkin(winner.id);
 
-        setTimeout(() => alert(`Ganaste: ${winner.name}!`), 200);
+        setTimeout(() => alert(`¡Ganaste: ${winner.name}!`), 200);
         return;
       }
 
@@ -181,13 +173,7 @@ export default function CaseOpeningPage() {
   if (error) return <p className="text-red-500">{error}</p>;
   if (!lootbox) return <p className="text-white p-10">Cargando caja...</p>;
 
-  const qualityOrder: Record<string, number> = {
-    Blue: 1,
-    Purple: 2,
-    Pink: 3,
-    Red: 4,
-  };
-
+  const qualityOrder: Record<string, number> = { Blue: 1, Purple: 2, Pink: 3, Red: 4 };
   const rarityGradient: Record<string, string> = {
     Blue: "linear-gradient(135deg, #1a1a2e 0%, #162447 50%, #1f4068 100%)",
     Purple: "linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%)",
@@ -200,11 +186,6 @@ export default function CaseOpeningPage() {
       <h1 className="text-white p-5 font-light text-xl md:text-2xl lg:text-3xl xl:text-3xl">
         {lootbox.name}
       </h1>
-
-      {/* saldo */}
-      <p className="text-yellow-400 text-lg mb-4">
-        Saldo: ${userBalance.toFixed(2)}
-      </p>
 
       {/* Flecha */}
       <div className="relative xl:w-full xl:max-w-4xl">
@@ -274,13 +255,8 @@ export default function CaseOpeningPage() {
                   height={150}
                   className="w-40 md:w-45 lg:w-50 xl:w-50 object-contain"
                 />
-
-                <p className="text-center text-sm mt-2 text-white">
-                  {skin.name}
-                </p>
-                <p className="text-center text-xs text-gray-300">
-                  {skin.quality}
-                </p>
+                <p className="text-center text-sm mt-2 text-white">{skin.name}</p>
+                <p className="text-center text-xs text-gray-300">{skin.quality}</p>
               </div>
             </div>
           ))}

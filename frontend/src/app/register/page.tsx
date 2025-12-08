@@ -33,9 +33,7 @@ export default function Register() {
         throw new Error(errorData?.message || 'Error en el registro');
       }
 
-      const result = await response.json();
-      if (result.token) localStorage.setItem('token', result.token);
-
+      // Redirige a login después de crear la cuenta
       router.push('/login');
     } catch (error) {
       setError('root', { message: error instanceof Error ? error.message : 'Error en el registro. Intenta nuevamente.' });
@@ -53,6 +51,7 @@ export default function Register() {
         </CardHeader>
         <CardContent>
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+
             <div className="space-y-2">
               <Label htmlFor="name" className="text-white">Nombre Completo</Label>
               <Input {...register('name')} id="name" type="text" placeholder="Juan Pérez"

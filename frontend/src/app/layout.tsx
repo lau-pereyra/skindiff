@@ -14,7 +14,7 @@ export default function RootLayout({children,}: Readonly<{children: React.ReactN
         {children}
         <BottomNavbar/>
       <Footer/>
-          </AuthProvider>
+          </AuthProvider> 
 
       </body>
     </html>

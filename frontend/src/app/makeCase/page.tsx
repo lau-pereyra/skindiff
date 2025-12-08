@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import SkinFilter from "@/components/SkinFilter";
+import { useAuth } from "@/app/context/AuthContext";
 
 interface Skin {
   id: number;
@@ -13,6 +14,7 @@ interface Skin {
 
 export default function MakeCasePage() {
   const router = useRouter();
+  const { user } = useAuth(); // <-- obtenemos el usuario del contexto
   const [allSkins, setAllSkins] = useState<Skin[]>([]);
   const [filteredSkins, setFilteredSkins] = useState<Skin[]>([]);
   const [selectedSkins, setSelectedSkins] = useState<Skin[]>([]);
@@ -49,7 +51,12 @@ export default function MakeCasePage() {
     setSelectedBox(index);
   };
 
-  const handleCreateCase = () => {
+  const handleCreateCase = async () => {
+    if (!user) {
+      setErrorMessage("Debes iniciar sesión primero");
+      return;
+    }
+
     if (!caseName.trim()) {
       setErrorMessage("Debes ingresar un nombre para la caja");
       return;
@@ -63,32 +70,35 @@ export default function MakeCasePage() {
       return;
     }
 
-    fetch("http://localhost:8000/api/lootbox/create", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        name: caseName,
-        skins: selectedSkins.map(skin => ({ id: skin.id }))
-      })
-    })
-      .then(async res => {
-        const data = await res.json();
-        if (!res.ok) {
-          setErrorMessage(data.error || "Ocurrió un error al crear la caja");
-        } else {
-          setErrorMessage(null);
-
-          setSelectedSkins([]);
-          setCaseName("");
-          setSelectedBox(null);
-          
-          router.push(`/openCase/${data.id}`);
-        }
-      })
-      .catch(err => {
-        console.error(err);
-        setErrorMessage("Error al crear la caja");
+    try {
+      const res = await fetch("http://localhost:8000/api/lootbox/create", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          userId: user.id, // <-- ahora enviamos userId
+          name: caseName,
+          skins: selectedSkins.map(skin => ({ id: skin.id }))
+        })
       });
+
+      const data = await res.json();
+
+      if (!res.ok) {
+        setErrorMessage(data.error || "Ocurrió un error al crear la caja");
+        return;
+      }
+
+      // Reseteamos todo
+      setSelectedSkins([]);
+      setCaseName("");
+      setSelectedBox(null);
+      setErrorMessage(null);
+
+      router.push(`/openCase/${data.id}`);
+    } catch (err) {
+      console.error(err);
+      setErrorMessage("Error al crear la caja");
+    }
   };
 
   return (
@@ -139,7 +149,6 @@ export default function MakeCasePage() {
             ))}
           </div>
 
-          {/* Mensaje de error */}
           {errorMessage && <p className="text-red-500 text-center mb-2">{errorMessage}</p>}
 
           <button
