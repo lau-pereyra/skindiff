@@ -16,6 +16,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import Link from "next/link";
 import { useAuth } from "@/app/context/AuthContext";
+import { toast } from "sonner";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -48,6 +49,7 @@ export default function LoginPage() {
 
       const result = await response.json();
       login(result.user, result.access_token);
+      toast.success("Has iniciado sesión exitosamente!");
       router.push("/");
     } catch (error) {
       setError("root", { message: error instanceof Error ? error.message : "Error en login" });

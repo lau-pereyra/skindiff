@@ -16,6 +16,16 @@ class SkinVariantRepository extends ServiceEntityRepository
         parent::__construct($registry, SkinVariant::class);
     }
 
+    public function findOwned(): array
+    {
+        return $this->createQueryBuilder('sv')
+            ->innerJoin('sv.owner', 'u')
+            ->addSelect('u')
+            ->getQuery()
+            ->getResult();
+    }
+
+
     //    /**
     //     * @return SkinVariant[] Returns an array of SkinVariant objects
     //     */

@@ -108,5 +108,5 @@ class LootBoxController extends AbstractController
         $em->flush();
 
         return $this->json(['message' => 'Caja creada correctamente', 'id' => $lootBox->getId()]);
-}
+    }
 }

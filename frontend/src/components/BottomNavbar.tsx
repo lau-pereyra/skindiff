@@ -8,38 +8,7 @@ export default function BottomNavbar() {
   return (
     <nav className="fixed bottom-0 left-0 w-full z-10 bg-grey xl:hidden">
       
-      <div className="container mx-auto flex justify-around items-center py-3 px-4">
-        
-        <Link href="/free" className="flex flex-col items-center">
-          
-          <Gift
-            className={`size-6 ${
-              isActive("/free") ? "colour-yellow" : "colour-white"
-            } lg:size-7`}
-          />
-          <span
-            className={`${
-              isActive("/free") ? "colour-yellow" : "colour-white"
-            } lg:text-xl`}
-          >
-            Gratis
-          </span>
-        </Link>
-        <Link href="/trade" className="flex flex-col items-center">
-          
-          <Repeat
-            className={`size-6 ${
-              isActive("/trade") ? "colour-yellow" : "colour-white"
-            } lg:size-7`}
-          />
-          <span
-            className={`${
-              isActive("/trade") ? "colour-yellow" : "colour-white"
-            } lg:text-xl`}
-          >
-            Intercambiar
-          </span>
-        </Link>
+      <div className="container mx-auto flex justify-center items-center py-3 px-4">
         <Link href="/makeCase" className="flex flex-col items-center">
           
           <PackagePlus

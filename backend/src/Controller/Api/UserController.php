@@ -23,26 +23,24 @@ class UserController extends AbstractController
     }
 
     #[Route('/{id}', name: 'api_user_get', methods: ['GET'])]
-public function getUserData(User $user): JsonResponse
-{
-    $skins = $user->getSkinVariants()->map(fn($skinVariant) => [
-        'id' => $skinVariant->getId(),
-        'name' => $skinVariant->getSkin()->getName(),
-        'weapon' => $skinVariant->getSkin()->getWeapon(),
-        'quality' => $skinVariant->getQuality(),
-        'image' => $skinVariant->getSkin()->getImage(),
-    ])->toArray();
+    public function getUserData(User $user): JsonResponse
+    {
+        $skins = $user->getSkinVariants()->map(fn($skinVariant) => [
+            'id' => $skinVariant->getId(),
+            'name' => $skinVariant->getSkin()->getName(),
+            'weapon' => $skinVariant->getSkin()->getWeapon(),
+            'quality' => $skinVariant->getQuality(),
+            'image' => $skinVariant->getSkin()->getImage(),
+        ])->toArray();
 
-    return $this->json([
-        'id' => $user->getId(),
-        'username' => $user->getUsername(),
-        'email' => $user->getEmail(),
-        'balance' => (float)$user->getBalance(),
-        'skins' => $skins,
-    ]);
-}
-
-
+        return $this->json([
+            'id' => $user->getId(),
+            'username' => $user->getUsername(),
+            'email' => $user->getEmail(),
+            'balance' => (float)$user->getBalance(),
+            'skins' => $skins,
+        ]);
+    }
 
 
     #[Route('/remove-balance', name: 'api_user_remove_balance', methods: ['POST'])]
@@ -56,7 +54,7 @@ public function getUserData(User $user): JsonResponse
         $data = json_decode($request->getContent(), true);
         $amount = (float)($data['amount'] ?? 0);
 
-        if ($amount <= 0) {
+        if ($amount < 0) {
             return $this->json(['error' => 'Cantidad inválida'], 400);
         }
 
@@ -73,42 +71,40 @@ public function getUserData(User $user): JsonResponse
             'success' => true,
             'newBalance' => (float)$user->getBalance(),
         ]);
-}
-
-#[Route('/add-skin', name: 'api_user_add_skin', methods: ['POST'])]
-public function addSkin(Request $request): JsonResponse
-{
-    $user = $this->getUser();
-    if (!$user) {
-        return $this->json(['error' => 'No autenticado'], 401);
     }
 
-    $data = json_decode($request->getContent(), true);
-    $skinId = $data['skinVariantId'] ?? null;
+    #[Route('/add-skin', name: 'api_user_add_skin', methods: ['POST'])]
+    public function addSkin(Request $request): JsonResponse
+    {
+        $user = $this->getUser();
+        if (!$user) {
+            return $this->json(['error' => 'No autenticado'], 401);
+        }
 
-    if (!$skinId) return $this->json(['error' => 'Datos inválidos'], 400);
+        $data = json_decode($request->getContent(), true);
+        $skinId = $data['skinVariantId'] ?? null;
 
-    $skinVariant = $this->em->getRepository(SkinVariant::class)->find($skinId);
-    if (!$skinVariant) return $this->json(['error' => 'Skin no encontrada'], 404);
+        if (!$skinId) return $this->json(['error' => 'Datos inválidos'], 400);
 
-    $skinVariant->setOwner($user);
-    $skinVariant->setIsOwned(true);
+        $skinVariant = $this->em->getRepository(SkinVariant::class)->find($skinId);
+        if (!$skinVariant) return $this->json(['error' => 'Skin no encontrada'], 404);
 
-    $this->em->persist($skinVariant);
-    $this->em->flush();
+        $skinVariant->setOwner($user);
+        $skinVariant->setIsOwned(true);
 
-    return $this->json([
-        'success' => true,
-        'skin' => [
-            'id' => $skinVariant->getId(),
-            'name' => $skinVariant->getSkin()->getName(),
-            'weapon' => $skinVariant->getSkin()->getWeapon(),
-            'quality' => $skinVariant->getQuality(),
-            'image' => $skinVariant->getSkin()->getImage(),
-        ]
-    ]);
-}
+        $this->em->persist($skinVariant);
+        $this->em->flush();
 
-
+        return $this->json([
+            'success' => true,
+            'skin' => [
+                'id' => $skinVariant->getId(),
+                'name' => $skinVariant->getSkin()->getName(),
+                'weapon' => $skinVariant->getSkin()->getWeapon(),
+                'quality' => $skinVariant->getQuality(),
+                'image' => $skinVariant->getSkin()->getImage(),
+            ]
+        ]);
+    }
 
 }

@@ -26,6 +26,9 @@ class LootBox
     #[ORM\JoinColumn(nullable: false)]
     private ?User $creator = null;
 
+    #[ORM\Column(type: "boolean")]
+    private bool $isFree = false;
+
     /**
      * @var Collection<int, SkinVariant>
      */
@@ -91,6 +94,17 @@ class LootBox
     {
         $this->creator = $creator;
 
+        return $this;
+    }
+
+    public function getIsFree(): bool
+    {
+        return $this->isFree;
+    }
+
+    public function setIsFree(bool $isFree): static
+    {
+        $this->isFree = $isFree;
         return $this;
     }
 

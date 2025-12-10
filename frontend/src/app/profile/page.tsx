@@ -10,7 +10,6 @@ export default function ProfilePage() {
   const router = useRouter();
   const [loading, setLoading] = useState(true);
 
-  // Gradientes por calidad
   const rarityGradient: Record<string, string> = {
     Blue: "linear-gradient(135deg, #1a1a2e 0%, #162447 50%, #1f4068 100%)",
     Purple: "linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%)",
@@ -18,7 +17,6 @@ export default function ProfilePage() {
     Red: "linear-gradient(135deg, #900000 0%, #b22222 50%, #a00000 100%)",
   };
 
-  // Refrescar usuario al montar solo una vez
   useEffect(() => {
     const loadUser = async () => {
       await refreshUser();

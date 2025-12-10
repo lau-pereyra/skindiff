@@ -1,5 +1,4 @@
 <?php
-// src/Controller/Api/AuthController.php
 namespace App\Controller\Api;
 
 use App\Entity\User;

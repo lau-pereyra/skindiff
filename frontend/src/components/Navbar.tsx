@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import Image from "next/image";
-import { Wallet, Settings, User, Repeat, PackagePlus, Gift } from "lucide-react";
+import { Wallet, Settings, User, PackagePlus} from "lucide-react";
 import { usePathname } from "next/navigation";
 import { useAuth } from "@/app/context/AuthContext";
 
@@ -20,16 +20,6 @@ export default function Navbar() {
         </Link>
 
         <div className="container mx-auto xl:flex justify-center items-center py-3 px-4 gap-12 hidden">
-          <Link href="/free" className="flex flex-col items-center">
-            <Gift className={`size-6 ${isActive("/free") ? "colour-yellow" : "colour-white"}`} />
-            <span className={`${isActive("/free") ? "colour-yellow" : "colour-white"}`}>Gratis</span>
-          </Link>
-
-          <Link href="/trade" className="flex flex-col items-center">
-            <Repeat className={`size-6 ${isActive("/trade") ? "colour-yellow" : "colour-white"}`} />
-            <span className={`${isActive("/trade") ? "colour-yellow" : "colour-white"}`}>Intercambiar</span>
-          </Link>
-
           <Link href="/makeCase" className="flex flex-col items-center">
             <PackagePlus className={`size-6 ${isActive("/makeCase") ? "colour-yellow" : "colour-white"}`} />
             <span className={`${isActive("/makeCase") ? "colour-yellow" : "colour-white"}`}>Crear Cajas</span>
@@ -37,16 +27,10 @@ export default function Navbar() {
         </div>
 
         <div className="flex gap-4 items-center">
-          <Link href="/wallet">
             <div className="flex justify-center items-center gap-2">
               <span className="text-lg colour-white">{user ? `${user.balance.toFixed(2)}€` : ""}</span>
               <Wallet className={`size-6 ${isActive("/wallet") ? "colour-yellow" : "colour-white"} lg:size-7`} />
             </div>
-          </Link>
-
-          <Link href="/settings">
-            <Settings className={`size-6 ${isActive("/settings") ? "colour-yellow" : "colour-white"} lg:size-7`} />
-          </Link>
 
           {user ? (
             <Link href="/profile">

@@ -1,9 +1,10 @@
 "use client";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import { useAuth } from "@/app/context/AuthContext";
+import { toast } from "sonner";
 import Image from "next/image";
 import SkinFilter from "@/components/SkinFilter";
-import { useAuth } from "@/app/context/AuthContext";
 
 interface Skin {
   id: number;
@@ -55,12 +56,12 @@ export default function MakeCasePage() {
 
   const handleCreateCase = async () => {
     if (!user) {
-      setErrorMessage("Debes iniciar sesión primero");
+      toast.warning("Debes iniciar sesión para crear una caja!");
       return;
     }
 
     if (!caseName.trim()) {
-      setErrorMessage("Debes ingresar un nombre para la caja");
+      toast.warning("Debes ingresar un nombre para la caja");
       return;
     }
 
@@ -73,9 +74,7 @@ export default function MakeCasePage() {
       counts.purple !== 4 ||
       counts.blue !== 6
     ) {
-      setErrorMessage(
-        "Debe seleccionar exactamente: 2 rojas, 3 rosas, 4 púrpuras y 6 azules"
-      );
+      toast.warning("Debe seleccionar exactamente: 2 rojas, 3 rosas, 4 púrpuras y 6 azules");
       return;
     }
 

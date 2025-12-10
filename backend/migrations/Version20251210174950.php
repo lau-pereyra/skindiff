@@ -10,7 +10,7 @@ use Doctrine\Migrations\AbstractMigration;
 /**
  * Auto-generated Migration: Please modify to your needs!
  */
-final class Version20251208165319 extends AbstractMigration
+final class Version20251210174950 extends AbstractMigration
 {
     public function getDescription(): string
     {
@@ -20,7 +20,7 @@ final class Version20251208165319 extends AbstractMigration
     public function up(Schema $schema): void
     {
         // this up() migration is auto-generated, please modify it to your needs
-        $this->addSql('CREATE TABLE loot_box (id SERIAL NOT NULL, creator_id INT NOT NULL, name VARCHAR(255) NOT NULL, price DOUBLE PRECISION NOT NULL, image VARCHAR(512) NOT NULL, PRIMARY KEY(id))');
+        $this->addSql('CREATE TABLE loot_box (id SERIAL NOT NULL, creator_id INT NOT NULL, name VARCHAR(255) NOT NULL, price DOUBLE PRECISION NOT NULL, is_free BOOLEAN NOT NULL, image VARCHAR(512) NOT NULL, PRIMARY KEY(id))');
         $this->addSql('CREATE INDEX IDX_EEE23CD61220EA6 ON loot_box (creator_id)');
         $this->addSql('CREATE TABLE loot_box_skin_variant (loot_box_id INT NOT NULL, skin_variant_id INT NOT NULL, PRIMARY KEY(loot_box_id, skin_variant_id))');
         $this->addSql('CREATE INDEX IDX_63B775362D7833 ON loot_box_skin_variant (loot_box_id)');

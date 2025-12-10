@@ -8,6 +8,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Label } from '@/components/ui/label';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
+import { toast } from "sonner";
 import Link from 'next/link';
 
 export default function Register() {
@@ -32,8 +33,8 @@ export default function Register() {
         const errorData = await response.json().catch(() => null);
         throw new Error(errorData?.message || 'Error en el registro');
       }
-
-      // Redirige a login después de crear la cuenta
+      
+      toast.success("Has creado tu cuenta exitosamente!");
       router.push('/login');
     } catch (error) {
       setError('root', { message: error instanceof Error ? error.message : 'Error en el registro. Intenta nuevamente.' });

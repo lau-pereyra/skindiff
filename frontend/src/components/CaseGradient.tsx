@@ -6,6 +6,7 @@ interface CaseGradientProps {
   titleTopRight?: string;
   centerImage?: string;
   className?: string;
+  onClick?: () => void; // <-- agregar onClick opcional
 }
 
 export default function CaseGradient({
@@ -14,18 +15,20 @@ export default function CaseGradient({
   titleTopRight,
   centerImage,
   className,
+  onClick,
 }: CaseGradientProps) {
   return (
     <div
       className={`
         relative cursor-pointer 
-        w-[30%] sm:w-[30%] md:w-[23%] xl:w-[15%]   /* ancho según tipo de caja y pantalla */
-        max-w-[220px]     /* evita que se agranden demasiado en desktop */
+        w-[30%] sm:w-[30%] md:w-[23%] xl:w-[15%]
+        max-w-[220px]
         aspect-3/5 rounded-xl overflow-hidden m-2
         transform transition-transform duration-300 hover:scale-105
         ${className}
       `}
       style={{ background: gradient }}
+      onClick={onClick}
     >
       {centerImage && (
         <img

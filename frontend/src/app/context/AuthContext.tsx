@@ -33,7 +33,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [accessToken, setAccessToken] = useState<string | null>(null);
 
-  // Cargar usuario del localStorage al montar
   useEffect(() => {
     const storedUser = localStorage.getItem("user");
     const storedToken = localStorage.getItem("accessToken");
@@ -66,9 +65,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
       const data: User = await res.json();
 
-      // Solo actualizar si hubo cambio real
-      const hasChanged =
-        JSON.stringify(data) !== JSON.stringify(user);
+      const hasChanged = JSON.stringify(data) !== JSON.stringify(user);
 
       if (hasChanged) {
         setUser(data);
