@@ -1,9 +1,9 @@
-# 🎰 Lootbox Simulator - TPI Lautaro Pereyra Dal Seno
+# 🎰 Skin Diff - TPI Lautaro Pereyra Dal Seno
 
 ---
 
 ## 📌 Descripción
-**Lootbox Simulator** es un proyecto web que simula un sistema de *loot boxes*, inspirado en los juegos de skins de CS2.  
+**Skin Diff** es un proyecto web que simula un sistema de *loot boxes*, inspirado en los juegos de skins de CS2.  
 
 Los usuarios pueden:  
 - 💰 Depositar dinero virtual.  
@@ -25,4 +25,5 @@ El objetivo del proyecto es **simular la dinámica de apertura de cajas** en un 
 ## 💻 Tecnologías utilizadas
 - **Backend:** Symfony  
 - **Frontend:** Next.js  
+
 
